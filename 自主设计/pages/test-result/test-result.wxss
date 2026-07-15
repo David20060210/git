@@ -1,0 +1,374 @@
+
+/* 主容器 */
+.container {
+  background: url("https://www.codefut.cn/wenjuan/jieguoback.jpg");
+  background-size: cover;
+  min-height: 100vh;
+  padding: 20px;
+}
+.tab_li{
+  list-style: none; /* 推荐使用此方法 */
+  height: 40px;
+  line-height: 40px;
+  width: 20%;
+  text-align: center;
+}
+.tebingzhi-tips {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.tips-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tips-text {
+  font-size: 16px;
+  color: #0b8b66;
+  margin-left: 10px;
+}
+
+.lingqu-btn {
+  background-color: #0b8b66;
+  color: #fff;
+  border-radius: 25px;
+  margin-top: 50px;
+  width: 60%;
+  height: 50px;
+  line-height: 50px;
+}
+.tablebox_hearder{
+  width: 96%;
+  height: 40px;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  margin-left: -4%;
+  font-size: 14px;
+  color: #2fb383;
+  border-bottom: 1px solid #e8f7ef;
+}
+.result-list-items{
+  position: relative;
+  background: #fff;
+}
+.tablebox {
+  position: relative;
+  background: #fff;
+  border-radius: 3rpx;
+}
+.list-item-content-item{
+  width: 650rpx;
+  font-size: 14rpx;
+  color: #333;
+  margin-top: 20rpx;
+}
+.flexrow{
+  display: flex;
+}
+.list-item-content-item-txt{
+  width: 378px;
+  background: #e8f7f1;
+  border-radius: 2px;
+  line-height: 2.0;
+  padding: 10px 15px;
+  font-size: 14px;
+  color: #333;
+}
+.reTestssss{
+  color: #2fb383;
+  font-size: 14px;
+  text-decoration: underline;
+  text-align: center;
+  margin-top: 20px;
+  height: 42px;
+  line-height: 26px;
+  background: #fff;
+  border-radius: 2px;
+  width: 100%;
+}
+.count {
+  font-size: 14px;
+  margin-top: 10px;
+  padding: 10px 15px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  line-height: 20px;
+  background: #e8f7f1;
+  color: #000;
+}
+
+/* Logo 区域 */
+.toplogoBox {
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  justify-content: space-between; /* 水平分布 */
+  width: 100%;
+}
+
+.toprightimg {
+  width: 400rpx;
+  height: 50rpx;
+  margin: 0 auto; /* 水平居中 */
+}
+.hf-home-top-tizhi{
+  width: 100%;
+  display: flex;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #a0dbc5;
+  margin-bottom: 20px;
+}
+/* 体质图标与说明 */
+.hf-home-title-conent {
+  position: relative;
+  width: 92%;
+  margin-left: 4%;
+}
+.hf-home-title-conent-title {
+  width: 156px;
+  margin: 0 auto;
+  height: 77px;
+  padding: 20px 0 30px;
+}
+.hf-home-title-conent-title image {
+  width: 100%;
+}
+.jianyoutizhi {
+  margin-top: 10px;
+}
+.jianyoutizhitext {
+  font-size: 14px;
+  width: 65px;
+  height: 45px;
+  border: 1px solid #a0dbc5;
+  color: #2fb383;
+  text-align: center;
+  line-height: 17px;
+  padding: 4px;
+  margin-right: 10px;
+}
+.jianyoutizhilist {
+  font-size: 12px;
+  color: #666;
+}
+.dingwei{
+  width: 55%;
+  height: auto;
+  position: relative;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  padding-left: 15px;
+  margin: 20px 0 10px
+}
+.hf-home-title-chart-bottom-div{
+  text-align: center;
+  color: #999;
+  font-size: 10px;
+  font-family: STFangsong;
+  font-weight: 500;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #999;
+  margin-top: 5px;
+}
+.hf-home-title-chart-bottom-content{
+  width: 100%;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #2fb383;
+  font-weight: 900;
+  line-height: 20px;
+  font-family: STFangsong;
+}
+
+/* 柱状图 */
+.hf-home-title-chart {
+  margin-top: 20px;
+}
+.hf-home-title-chart-item {
+  display: inline-block;
+  text-align: center;
+  width: 10%;
+  margin-right: 2%;
+}
+.hf-home-title-chart-zhu-bag {
+  height: 100px;
+  background: #eaf8f7;
+  border-radius: 5px;
+}
+.hf-home-title-chart-zhu {
+  position: relative;
+  top: 0;
+  width: 100%;
+  background-color: #2fb383;
+  transition: all 0.3s ease-in-out;
+}
+.zhu-color1 {
+  background-color: #ff6384;
+}
+.hf-home-title-chart-zi {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.panding {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* 分数展示 */
+.ceshibox {
+  margin-top: 20px;
+  width: 92%;
+  background: #e8f7f1;
+  opacity: .8;
+  border-radius: 8px;
+  padding:  15px;
+}
+.ceshiWrapss {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  border-bottom: 1px dashed #a0dbc5;
+}
+
+.ceshipingfen {
+  font-size: 24px;
+  font-weight: bold;
+  width: 65px;
+  height: 39px;
+  background: #ebf6f1;
+  border: 1px solid #a0dbc5;
+  border-radius: 2px;
+  color: #0b8b66;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ceshiyouxiu {
+  margin-top: 0;
+  font-size: 14px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  margin-left: 10px;
+}
+.fenshu {
+  font-size: 16px;
+}
+
+/* FAQ 问答折叠 */
+.result-list {
+  margin-top: 20px;
+}
+.result-list-item-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f0f0f0;
+  padding: 10px;
+  border-radius: 8px;
+
+  width: 100%;
+  height: 38px;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  font-size: 16px;
+  color: #000;
+  padding: 0 10rpx 0 30rpx;
+  background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAp4AAABMCAYAAADEH7eeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyVpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMTQ4IDc5LjE2NDAzNiwgMjAxOS8wOC8xMy0wMTowNjo1NyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6RjUxRDQwN0FCRjYxMTFFQjlDOTJFQzUzRDEzRDI2NjciIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6RjUxRDQwNzlCRjYxMTFFQjlDOTJFQzUzRDEzRDI2NjciIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIDIxLjAgKE1hY2ludG9zaCkiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo4RTIzMTQ3M0JCN0ExMUVCQTVCNkJENTEzREZFMDAyNCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo4RTIzMTQ3NEJCN0ExMUVCQTVCNkJENTEzREZFMDAyNCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/Pk5zL+4AAATsSURBVHja7N2/b1VlHAfg99x7e3svty3llygIbUM3EyAuLMaEsBh0c9Fd4swijiQu4KJ/gM4Yo5M/4kJYNG6ENGESwkxYFAEVFr8vHJKKUGv0vD3n5nmST0Job/Oevh0+Oee871sd+eqDtElzkdcjxyNHIyuR7ZHZ1GLbh+P0+aunEgAA/9kfkV8iNyJXIpci30TubObDg018z2rkTOTtyKRrv53lyS5/IgAA/498w/G5Osci70buRi5EzkeubfTh3gZfG0XORa5G3uli6cyW5hRPAIAGTequeLUun6N/WzwPRX5Mj+50Drv8m1hWPAEASsid8b26Q65utni+HPkhPXqPs/OWJjv9GQAAlJM75Pd1p9yweOZ2+l1k77Rc+crcbtMPAFDW3rpTrj6reI4jX0T2TMsV756dS5PB0NQDAJSXO+WXdcf8W/E8GzkyTVfr/U4AgC11uO6YfymeeTHR6Wm7UivaAQC2XO6Yq+uL5/uRmWm7Snt4AgBsuZm6az4snvPp0ebwU2d5zop2AIAWeCt3zlw8T6aObg6/kaqq0kFbKQEAtEHumidz8TwxjVf3/GghjfozphkAoB1O5OJ5eBqvzIp2AIBWOZyL5yHFEwCAhh3KxXNhGq/MUZkAAK2ykIvnVB7ts+yoTACANhn2pvGq+lUvHdi2aHoBAFpkKovn/iidg17f7AIAKJ7NsrAIAEDxLFM8HZUJAKB4lrDkqEwAAMWzBI/aAQAUz8YNe/20b2xFOwCA4tmwA5OdqVdVZhYAQPFslsfsAACKZxGOygQAUDyLWHFUJgCA4lnCQXc8AQAUz6aN+8O0d7xgVgEAFM9m5Y3jrWcHAFA8G+eoTAAAxbMIR2UCACieRdjDEwBA8SxiyaN2AADFs2nzM6O0a3ZiRgEAFM9mecwOAKB4FuGoTAAAxbMIR2UCACieRTgqEwBA8SxixTueAACKZ9N2DLc9XNUOAIDi2SjvdwIAKJ5FOCoTAEDxLMIengAAimcRjsoEAFA8G1elfMfTo3YAAMWzYXtG82ncH5pJAADFs1ne7wQAUDyLsJUSAIDiWcSSozIBABTPEjxqBwBQPJsffFWlFyc7zCIAgOLZrH3jxTTbG5hFAADFs1mOygQAUDyL8H4nAIDiWaZ4OioTAEDxLFI83fEEAFA8mzaoemn/tkUzCACgeDbrwGRH6lc9MwgA0KHieb+LA/eYHQCgU+7n4nm7iyNfsrAIAKBLbufieb2LI3fHEwCgU67n4rnWxZEvTWweDwDQIWu5eF7s2qhH/Zn0wni76QMA6I6LuXh+G7nbpVHnFe1VVZk+AIBuuJc7Zy6ev0Y+69LIV7zfCQDQJRdy53y8Eea5yIOujPygFe0AAF2RO+b5/I/HxfNa5KOujN4dTwCAzvg48tP64pmdTR1Z4W5FOwBAJ6zVHTM9WTx/i7wZudXm0U8Gw7RnNG8aAQDa7VbdLe89rXhm+ZH7a5Gbbb0CG8cDALTezbpTXlv/n72nfOPlyCuppY/dHZUJANBqa3WXvPzkF3rP+EBup8ciH6aWrXZ3xxMAoJUe1N3xWHriTuc/Fc/s98iZyEuRT9K65/NbyR1PAIBWyeuEPq0745m6Qz7VYBM/LC9/PxU5HXkjcjxyNLISWYzMlLwyWykBAGyZfFfz58iNyJXIpcjXkTub+fCfAgwArHhsG59NVaIAAAAASUVORK5CYII=) no-repeat;
+  background-size: 100% 100%;
+  margin-top: 15px;
+  position: relative;
+}
+.wentiindex {
+  font-size: 16px;
+  margin-right: 10px;
+}
+.list-item-title-txt {
+  flex: 1;
+  padding-left: 18rpx;
+  font-family: STFangsong;
+  font-weight: 900;
+}
+.list-item-title-down {
+  width: 16px;
+  height: 16px;
+}
+.result-list-item-content {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #fff;
+  border-left: 4px solid #DE4938;
+  margin-bottom: 10px;
+}
+
+/* 底部按钮 */
+.btns {
+  margin-top: 30px;
+  text-align: center;
+}
+.chickNumberPops {
+  background-color: #007AFF;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+/* 节气调理指南 */
+.lingqudao {
+  width: 335px;
+  height: 210px;
+  background: #e8f7f1;
+  border: 1px solid #0b8b66;
+  border-radius: 8px;
+  margin: 0 auto;
+  margin-top: 12px;
+}
+.lingtop  {
+  height: 76px;
+  background: #0b8b66;
+  border: 1px solid #0b8b66;
+  border-radius: 8px 8px 0 0;
+  color: #fff;
+  padding: 0 20px;
+  padding-top: 20px;
+}
+.lingbottom {
+  height: 134px;
+  display: flex;
+  margin-top: 10px;
+  padding: 20px;
+}
+.lingbottomleft {
+  flex: 1;
+  color: #2fb383;
+  font-size: 12px;
+  line-height: 20px;
+}
+.lingbottomright image {
+  width: 80px;
+  height: 80px;
+}
+
+/* 版权信息 */
+.bottomtext {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 100px;
+  padding: 0 30px 0 35px;
+  padding-left: 0;
+  line-height: 18px;
+  text-align: left;
+}

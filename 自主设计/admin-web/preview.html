@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数据看板预览</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="preview">
+  <div class="main-layout">
+    <div class="sidebar">
+      <div class="logo"><h2>🏥 中医诊断</h2><p>管理后台</p></div>
+      <nav>
+        <a class="active">📊 数据看板</a>
+        <a>👥 患者档案</a>
+        <a>🔬 诊疗记录</a>
+        <a>📝 问卷记录</a>
+        <a>📋 操作日志</a>
+      </nav>
+      <div class="sidebar-footer"><button class="btn-logout">退出登录</button></div>
+    </div>
+    <div class="content">
+      <div class="page">
+        <h1>📊 数据看板</h1>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-info"><div class="stat-value">2</div><div class="stat-label">总用户数</div></div></div>
+          <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-info"><div class="stat-value">1</div><div class="stat-label">今日新增</div></div></div>
+          <div class="stat-card"><div class="stat-icon">🔬</div><div class="stat-info"><div class="stat-value">1</div><div class="stat-label">舌诊总数</div></div></div>
+          <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-info"><div class="stat-value">1</div><div class="stat-label">问卷总数</div></div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-card">
+            <h3>体质分布（舌诊）</h3>
+            <div class="bar-chart">
+              <div class="bar-item"><span class="bar-label">血瘀质</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">1</span></div>
+              <p class="empty">其余体质暂无数据</p>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>近7天诊断趋势</h3>
+            <div class="line-chart">
+              <div class="line-item"><span class="line-bar" style="height:30px"><span class="line-count">1</span></span><span class="line-date">07-08</span></div>
+              <p class="empty">其余日期暂无数据</p>
+            </div>
+          </div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-card">
+            <h3>性别分布</h3>
+            <div class="pie-list">
+              <div class="pie-item"><span>男</span><span>1人</span></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>年龄段分布</h3>
+            <div class="pie-list">
+              <div class="pie-item"><span>18-30岁</span><span>1人</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

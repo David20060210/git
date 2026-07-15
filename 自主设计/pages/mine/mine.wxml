@@ -1,0 +1,37 @@
+<!-- 转换自Vue模板 -->
+
+  <view class="u-page">
+    <view class="personal">
+      <view class="personal-main">
+         <u-avatar src="{{userInfo.sex==='男'?'https://codefut.cn/img/face-tongue/boy.png':'https://codefut.cn/img/face-tongue/girl.png'}}" mode="square" size="60" class="u-avatar"></u-avatar>
+<!--        <u-avatar :text="name" fontSize="20" randomBgColor></u-avatar>-->
+        <view class="personal-info">
+          <view style="font-size: 25px"><u--text mode="phone" :text="userInfo.phone" format="encrypt"></u--text>
+            </view>
+        </view>
+      </view>
+      <!-- <u-icon name="arrow-right" size="30" class="p-right-icon"></u-icon> -->
+    </view>
+    <view class="n-p" wx:for="{{list}}" wx:for-item="(item,index)" :key="index" hover-class="hover-class" bindtap="onClick(item)">
+      <view style="position: relative">
+        <view class="p-left">
+          <u-icon :name="item.icon" size="20" color="#757575"></u-icon>
+        </view>
+      </view>
+      <view class="p-right">
+        <view class="p-right-main">
+          <view class="p-right-main-name">{{item.name}}</view>
+        </view>
+
+        <view class="lfet-a">
+          <view style="position: relative">
+          </view>
+          <u-icon name="arrow-right" size="30" class="p-right-icon"></u-icon>
+        </view>
+      </view>
+    </view>
+
+    <view class="" style="width: 90%;margin: 0 auto;margin-top: 200rpx;">
+      <u-button type="primary" text="登出" bindtap="logout"></u-button>
+    </view>
+  </view>

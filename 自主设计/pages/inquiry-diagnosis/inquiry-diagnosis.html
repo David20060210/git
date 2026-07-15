@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <title>智能问诊 - 中医健康状态智能评价小程序</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 50%, #e1bee7 100%);
+      min-height: 100vh;
+    }
+    .page-header {
+      background: linear-gradient(135deg, #1976d2, #2196f3);
+      color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 20px rgba(25, 118, 210, 0.3);
+    }
+    .back-button {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .back-button:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+    }
+    .header-content {
+      flex: 1;
+    }
+    .header-title {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-desc {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+    .tip-bar {
+      background: linear-gradient(90deg, #e3f2fd, #bbdefb);
+      color: #1976d2;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      border-left: 4px solid #2196f3;
+    }
+    .tip-bar i {
+      font-size: 16px;
+    }
+    .diagnosis-container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      animation: fadeInUp 0.5s ease-out;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title i {
+      color: #1976d2;
+    }
+    .user-info {
+      margin-bottom: 20px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    .info-label {
+      width: 80px;
+      font-size: 15px;
+      color: #666;
+      font-weight: 500;
+    }
+    .gender-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .gender-btn {
+      padding: 8px 20px;
+      border: 2px solid #ddd;
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+    .gender-btn.active {
+      border-color: #1976d2;
+      background: #1976d2;
+      color: white;
+    }
+    .age-selector {
+      position: relative;
+    }
+    .age-text {
+      padding: 10px 20px;
+      border: 2px solid #ddd;
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      min-width: 100px;
+      text-align: center;
+    }
+    .age-text:hover {
+      border-color: #1976d2;
+    }
+    .year-picker {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 1000;
+      display: none;
+      margin-top: 5px;
+    }
+    .year-picker.show {
+      display: block;
+    }
+    .year-option {
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .year-option:hover {
+      background: #f5f5f5;
+    }
+    .symptom-input-section {
+      margin-bottom: 20px;
+    }
+    .symptom-textarea {
+      width: 100%;
+      height: 120px;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      resize: vertical;
+      transition: all 0.3s;
+    }
+    .symptom-textarea:focus {
+      outline: none;
+      border-color: #1976d2;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+    }
+    .symptom-textarea::placeholder {
+      color: #999;
+    }
+    .quick-symptoms {
+      margin-top: 15px;
+    }
+    .quick-symptoms h4 {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+    .symptom-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .symptom-tag {
+      padding: 8px 16px;
+      border: 2px solid #e3f2fd;
+      border-radius: 20px;
+      background: #f5f9ff;
+      color: #1976d2;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .symptom-tag:hover {
+      background: #e3f2fd;
+      border-color: #1976d2;
+    }
+    .symptom-tag.active {
+      background: #1976d2;
+      border-color: #1976d2;
+      color: white;
+    }
+    .selected-symptoms {
+      margin-top: 15px;
+      padding: 15px;
+      background: #f5f9ff;
+      border-radius: 12px;
+      border: 2px dashed #bbdefb;
+    }
+    .selected-symptoms h4 {
+      font-size: 14px;
+      color: #1976d2;
+      margin-bottom: 10px;
+    }
+    .selected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .selected-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      background: #bbdefb;
+      color: #1976d2;
+      border-radius: 16px;
+      font-size: 12px;
+    }
+    .selected-tag .remove-tag {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .submit-section {
+      text-align: center;
+      margin-top: 30px;
+      display: none;
+    }
+    .diagnosis-btn {
+      background: linear-gradient(135deg, #1976d2, #2196f3);
+      color: white;
+      border: none;
+      padding: 16px 48px;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(25, 118, 210, 0.3);
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .diagnosis-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(25, 118, 210, 0.4);
+    }
+    .result-section {
+      margin-top: 30px;
+      display: none;
+    }
+    .result-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+    .result-card h3 {
+      color: #1976d2;
+      font-size: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #eee;
+    }
+    .result-item:last-child {
+      border-bottom: none;
+    }
+    .result-label {
+      font-size: 15px;
+      color: #666;
+    }
+    .result-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+    .advice-section {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 12px;
+    }
+    .advice-section h4 {
+      color: #333;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .advice-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+    .advice-list li {
+      padding: 8px 0;
+      color: #555;
+      line-height: 1.5;
+      position: relative;
+      padding-left: 20px;
+    }
+    .advice-list li::before {
+      content: '•';
+      color: #1976d2;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+    .detailed-result {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      border-left: 4px solid #1976d2;
+    }
+    .detailed-result h4 {
+      color: #1976d2;
+      font-size: 16px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .detailed-result p {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .diagnosis-date {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .constitution-info {
+      margin-top: 15px;
+      padding: 15px;
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      border-radius: 10px;
+    }
+    .constitution-info h5 {
+      color: #1976d2;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .constitution-info p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .ai-analysis-box {
+      margin-top: 15px;
+      padding: 20px;
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      border-radius: 12px;
+      border-left: 4px solid #1976d2;
+      display: none;
+    }
+    .ai-analysis-box.show {
+      display: block;
+    }
+    .ai-analysis-box h4 {
+      color: #1976d2;
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-analysis-box p {
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    .ai-analysis-box .confidence {
+      color: #ff9800;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-header">
+    <button class="back-button" onclick="window.location.href='../../index.html'">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <div class="header-content">
+      <h1 class="header-title"><i class="fas fa-comments"></i> 智能问诊</h1>
+      <p class="header-desc">输入症状描述，AI智能分析体质类型</p>
+    </div>
+  </div>
+  
+  <div class="tip-bar">
+    <i class="fas fa-info-circle"></i>
+    <span>请详细描述您的症状，或选择快速症状标签，AI将为您分析体质类型</span>
+  </div>
+  
+  <div class="diagnosis-container">
+    <div class="card">
+      <h3 class="card-title"><i class="fas fa-user"></i> 基本信息</h3>
+      <div class="user-info">
+        <div class="info-item">
+          <span class="info-label">性别</span>
+          <div class="gender-buttons">
+            <button class="gender-btn active" id="gender-male" onclick="selectGender('男')">男</button>
+            <button class="gender-btn" id="gender-female" onclick="selectGender('女')">女</button>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-label">年龄</span>
+          <div class="age-selector">
+            <div class="age-text" id="age-text" onclick="showYearPicker()">请选择</div>
+            <div class="year-picker" id="year-picker"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h3 class="card-title"><i class="fas fa-edit"></i> 症状描述</h3>
+      <div class="symptom-input-section">
+        <textarea class="symptom-textarea" id="symptom-textarea" placeholder="请详细描述您的症状，例如：最近经常感到乏力、睡眠不好、容易疲劳等..."></textarea>
+        
+        <div class="quick-symptoms">
+          <h4><i class="fas fa-tags"></i> 快速选择症状</h4>
+          <div class="symptom-tags">
+            <div class="symptom-tag" onclick="toggleSymptom('乏力')">乏力</div>
+            <div class="symptom-tag" onclick="toggleSymptom('睡眠不好')">睡眠不好</div>
+            <div class="symptom-tag" onclick="toggleSymptom('容易疲劳')">容易疲劳</div>
+            <div class="symptom-tag" onclick="toggleSymptom('头晕')">头晕</div>
+            <div class="symptom-tag" onclick="toggleSymptom('食欲不振')">食欲不振</div>
+            <div class="symptom-tag" onclick="toggleSymptom('心悸')">心悸</div>
+            <div class="symptom-tag" onclick="toggleSymptom('气短')">气短</div>
+            <div class="symptom-tag" onclick="toggleSymptom('腰酸')">腰酸</div>
+            <div class="symptom-tag" onclick="toggleSymptom('畏寒')">畏寒</div>
+            <div class="symptom-tag" onclick="toggleSymptom('盗汗')">盗汗</div>
+            <div class="symptom-tag" onclick="toggleSymptom('口干')">口干</div>
+            <div class="symptom-tag" onclick="toggleSymptom('口苦')">口苦</div>
+            <div class="symptom-tag" onclick="toggleSymptom('便秘')">便秘</div>
+            <div class="symptom-tag" onclick="toggleSymptom('便溏')">便溏</div>
+            <div class="symptom-tag" onclick="toggleSymptom('头痛')">头痛</div>
+          </div>
+        </div>
+        
+        <div class="selected-symptoms" id="selected-symptoms">
+          <h4><i class="fas fa-check-circle"></i> 已选症状</h4>
+          <div class="selected-tags" id="selected-tags">
+            <!-- 选中的症状标签将显示在这里 -->
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ai-analysis-box" id="ai-analysis-box">
+      <h4><i class="fas fa-brain"></i> AI症状分析结果</h4>
+      <p id="ai-analysis-result">正在分析...</p>
+    </div>
+    
+    <div class="submit-section" id="submit-section">
+      <button class="diagnosis-btn" onclick="generateDiagnosisResult()">
+        <i class="fas fa-stethoscope"></i> 开始诊断
+      </button>
+    </div>
+    
+    <div class="result-section" id="result-section">
+      <div class="result-card">
+        <h3><i class="fas fa-file-medical"></i> 诊断结果</h3>
+        <div class="diagnosis-date" id="diagnosis-date">诊断时间：2026-03-02 12:00:00</div>
+        <div class="result-item">
+          <span class="result-label">体质类型</span>
+          <span class="result-value" id="constitution-type">平和质</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">健康状态</span>
+          <span class="result-value" id="health-status">良好</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">主要症状</span>
+          <span class="result-value" id="main-symptoms">无明显不适</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">建议措施</span>
+          <span class="result-value" id="suggestions">保持良好作息</span>
+        </div>
+      </div>
+      
+      <div class="detailed-result">
+        <h4><i class="fas fa-stethoscope"></i> 详细诊断分析</h4>
+        <p id="detailed-analysis">根据症状分析，您的身体状况良好，未见明显异常。</p>
+        <div class="constitution-info" id="constitution-info">
+          <h5><i class="fas fa-info-circle"></i> 体质说明</h5>
+          <p id="constitution-description">平和质是中医理想的体质类型，表现为阴阳平衡、气血调和，身体机能正常，适应能力强。</p>
+        </div>
+      </div>
+      
+      <div class="advice-section">
+        <h4><i class="fas fa-lightbulb"></i> 中医调理建议</h4>
+        <ul class="advice-list" id="advice-list">
+          <li>均衡饮食，多吃蔬菜水果</li>
+          <li>保持适量运动，增强体质</li>
+          <li>保持充足睡眠，避免熬夜</li>
+        </ul>
+        <h4><i class="fas fa-hand-point-right"></i> 饮食调理</h4>
+        <ul class="advice-list" id="diet-advice">
+          <li>饮食宜清淡，粗细搭配</li>
+          <li>多吃时令蔬菜水果</li>
+          <li>适量摄入蛋白质，如鱼、瘦肉、豆类</li>
+          <li>避免过食辛辣、油腻、生冷食物</li>
+        </ul>
+        <h4><i class="fas fa-walking"></i> 生活调理</h4>
+        <ul class="advice-list" id="lifestyle-advice">
+          <li>保持规律作息，早睡早起</li>
+          <li>适当运动，如散步、太极拳、八段锦</li>
+          <li>保持心情舒畅，避免过度劳累</li>
+          <li>注意保暖，根据季节变化调整衣物</li>
+        </ul>
+        <h4><i class="fas fa-pills"></i> 穴位按摩</h4>
+        <ul class="advice-list" id="acupoint-advice">
+          <li>足三里穴：位于膝盖外侧下方3寸，按揉5分钟，每日2次</li>
+          <li>关元穴：位于脐下3寸，按揉3分钟，每日1次</li>
+          <li>涌泉穴：位于足底前三分之一处，按揉5分钟，每晚睡前</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let selectedGender = '男';
+    let selectedYear = null;
+    let selectedSymptoms = [];
+    let analysisResult = null;
+    
+    function selectGender(gender) {
+      selectedGender = gender;
+      document.getElementById('gender-male').classList.toggle('active', gender === '男');
+      document.getElementById('gender-female').classList.toggle('active', gender === '女');
+      checkSubmitButton();
+    }
+    
+    function showYearPicker() {
+      const yearPicker = document.getElementById('year-picker');
+      if (yearPicker.children.length === 0) {
+        for (let i = 1; i <= 100; i++) {
+          const option = document.createElement('div');
+          option.className = 'year-option';
+          option.textContent = i + '岁';
+          option.onclick = function() { handleYearSelect(i); };
+          yearPicker.appendChild(option);
+        }
+      }
+      document.getElementById('year-picker').classList.add('show');
+    }
+    
+    function hideYearPicker() {
+      document.getElementById('year-picker').classList.remove('show');
+    }
+    
+    function handleYearSelect(age) {
+      selectedYear = age;
+      document.getElementById('age-text').textContent = age + '岁';
+      hideYearPicker();
+      checkSubmitButton();
+    }
+    
+    function toggleSymptom(symptom) {
+      const index = selectedSymptoms.indexOf(symptom);
+      if (index > -1) {
+        selectedSymptoms.splice(index, 1);
+        document.querySelector(`.symptom-tag[data-symptom="${symptom}"]`)?.classList.remove('active');
+      } else {
+        selectedSymptoms.push(symptom);
+        const tag = document.querySelector(`.symptom-tag[data-symptom="${symptom}"]`) || 
+                   Array.from(document.querySelectorAll('.symptom-tag')).find(el => el.textContent === symptom);
+        if (tag) tag.classList.add('active');
+      }
+      updateSelectedSymptoms();
+      checkSubmitButton();
+    }
+    
+    function updateSelectedSymptoms() {
+      const selectedTagsContainer = document.getElementById('selected-tags');
+      selectedTagsContainer.innerHTML = '';
+      
+      selectedSymptoms.forEach(symptom => {
+        const tag = document.createElement('div');
+        tag.className = 'selected-tag';
+        tag.innerHTML = `${symptom} <span class="remove-tag" onclick="removeSymptom('${symptom}')">×</span>`;
+        selectedTagsContainer.appendChild(tag);
+      });
+    }
+    
+    function removeSymptom(symptom) {
+      const index = selectedSymptoms.indexOf(symptom);
+      if (index > -1) {
+        selectedSymptoms.splice(index, 1);
+        const tag = document.querySelector(`.symptom-tag[data-symptom="${symptom}"]`) || 
+                   Array.from(document.querySelectorAll('.symptom-tag')).find(el => el.textContent === symptom);
+        if (tag) tag.classList.remove('active');
+        updateSelectedSymptoms();
+        checkSubmitButton();
+      }
+    }
+    
+    function checkSubmitButton() {
+      const textarea = document.getElementById('symptom-textarea').value.trim();
+      const hasSymptoms = selectedSymptoms.length > 0 || textarea.length > 0;
+      
+      if (selectedGender && selectedYear && hasSymptoms) {
+        document.getElementById('submit-section').style.display = 'block';
+      } else {
+        document.getElementById('submit-section').style.display = 'none';
+      }
+    }
+    
+    function performSymptomAnalysis(symptoms) {
+      const constitutionSymptoms = {
+        '气虚质': ['乏力', '气短', '自汗', '易感冒', '声音低弱', '懒言'],
+        '血虚质': ['头晕', '心悸', '失眠', '健忘', '面色苍白', '唇色淡'],
+        '阴虚质': ['口干', '盗汗', '手足心热', '便秘', '失眠', '心烦'],
+        '阳虚质': ['畏寒', '手脚冰凉', '腰酸', '乏力', '便溏', '小便清长'],
+        '痰湿质': ['胸闷', '腹胀', '身重', '困倦', '肥胖', '痰多'],
+        '湿热质': ['口苦', '口干', '身重', '困倦', '小便短赤', '大便黏滞'],
+        '血瘀质': ['头痛', '胸痛', '肢体麻木', '面色晦暗', '口唇紫暗', '痛经'],
+        '气郁质': ['胸闷', '胁胀', '情绪低落', '易怒', '失眠', '多梦']
+      };
+      
+      const syndromeMap = {
+        '气虚质': '脾气虚证',
+        '血虚质': '心血虚证',
+        '阴虚质': '肝肾阴虚证',
+        '阳虚质': '肾阳虚证',
+        '痰湿质': '痰湿内阻证',
+        '湿热质': '湿热蕴结证',
+        '血瘀质': '血瘀证',
+        '气郁质': '肝气郁结证'
+      };
+      
+      let maxScore = 0;
+      let detectedConstitution = '气虚质';
+      
+      for (const [constitution, constSymptoms] of Object.entries(constitutionSymptoms)) {
+        let score = 0;
+        symptoms.forEach(symptom => {
+          const matched = constSymptoms.some(s => 
+            symptom.includes(s) || s.includes(symptom)
+          );
+          if (matched) score++;
+        });
+        if (score > maxScore) {
+          maxScore = score;
+          detectedConstitution = constitution;
+        }
+      }
+      
+      const confidence = Math.min(0.95, 0.6 + (maxScore / symptoms.length) * 0.35);
+      
+      return {
+        symptoms: symptoms.slice(0, 5),
+        constitution: detectedConstitution,
+        syndrome: syndromeMap[detectedConstitution],
+        confidence: confidence
+      };
+    }
+    
+    function generateDiagnosisResult() {
+      const textarea = document.getElementById('symptom-textarea').value.trim();
+      const allSymptoms = [...selectedSymptoms];
+      
+      if (textarea) {
+        const textSymptoms = textarea.split(/[,，。.；;、\s]+/).filter(s => s.trim().length > 0);
+        allSymptoms.push(...textSymptoms);
+      }
+      
+      if (allSymptoms.length === 0) {
+        alert('请输入症状描述或选择症状标签');
+        return;
+      }
+      
+      analysisResult = performSymptomAnalysis(allSymptoms);
+      
+      document.getElementById('ai-analysis-box').classList.add('show');
+      document.getElementById('ai-analysis-result').innerHTML = 
+        '<i class="fas fa-check-circle" style="color:#4caf50"></i> AI症状分析完成<br>' +
+        '分析症状: <b style="color:#2196f3">' + analysisResult.symptoms.join('、') + '</b><br>' +
+        '体质类型: <b style="color:#ff9800">' + analysisResult.constitution + '</b><br>' +
+        '中医证候: <b style="color:#e91e63">' + analysisResult.syndrome + '</b><br>' +
+        '置信度: <b class="confidence">' + Math.round(analysisResult.confidence * 100) + '%</b>';
+      
+      const constitutionMap = {
+        '气虚质': '气虚体质',
+        '血虚质': '血虚体质',
+        '阴虚质': '阴虚体质',
+        '阳虚质': '阳虚体质',
+        '痰湿质': '痰湿体质',
+        '湿热质': '湿热体质',
+        '血瘀质': '血瘀体质',
+        '气郁质': '气郁体质'
+      };
+      
+      const healthStatusMap = {
+        '气虚质': '轻度气虚',
+        '血虚质': '轻度血虚',
+        '阴虚质': '轻度阴虚',
+        '阳虚质': '轻度阳虚',
+        '痰湿质': '痰湿倾向',
+        '湿热质': '湿热倾向',
+        '血瘀质': '血瘀倾向',
+        '气郁质': '气郁倾向'
+      };
+      
+      const suggestionsMap = {
+        '气虚质': '补气养身',
+        '血虚质': '养血调理',
+        '阴虚质': '滋阴清热',
+        '阳虚质': '温阳散寒',
+        '痰湿质': '化痰祛湿',
+        '湿热质': '清热祛湿',
+        '血瘀质': '活血化瘀',
+        '气郁质': '疏肝解郁'
+      };
+      
+      const detailedAnalysisMap = {
+        '气虚质': '根据症状分析，您的症状表现出气虚的特点，如乏力、气短等。这可能与您的身体状况有关，建议加强补气调理。',
+        '血虚质': '根据症状分析，您的症状表现出血虚的特点，如头晕、心悸等。这可能与您的身体状况有关，建议加强养血调理。',
+        '阴虚质': '根据症状分析，您的症状表现出阴虚的特点，如口干、盗汗等。这可能与您的身体状况有关，建议加强滋阴调理。',
+        '阳虚质': '根据症状分析，您的症状表现出阳虚的特点，如畏寒、手脚冰凉等。这可能与您的身体状况有关，建议加强温阳调理。',
+        '痰湿质': '根据症状分析，您的症状表现出痰湿的特点，如胸闷、身重等。这可能与您的身体状况有关，建议加强化痰祛湿调理。',
+        '湿热质': '根据症状分析，您的症状表现出湿热的特点，如口苦、小便短赤等。这可能与您的身体状况有关，建议加强清热祛湿调理。',
+        '血瘀质': '根据症状分析，您的症状表现出血瘀的特点，如头痛、肢体麻木等。这可能与您的身体状况有关，建议加强活血化瘀调理。',
+        '气郁质': '根据症状分析，您的症状表现出气郁的特点，如胸闷、情绪低落等。这可能与您的身体状况有关，建议加强疏肝解郁调理。'
+      };
+      
+      const constitutionDescriptionMap = {
+        '气虚质': '气虚质是指元气不足，脏腑功能活动减弱所表现的体质状态。常见表现为容易疲劳、气短懒言、自汗、易感冒等。',
+        '血虚质': '血虚质是指血液不足，脏腑、组织、器官失于濡养所表现的体质状态。常见表现为面色苍白、头晕眼花、心悸失眠、手足发麻等。',
+        '阴虚质': '阴虚质是指体内阴液不足，阴虚内热所表现的体质状态。常见表现为手足心热、口干咽燥、失眠多梦、大便干结等。',
+        '阳虚质': '阳虚质是指体内阳气不足，温煦功能减弱所表现的体质状态。常见表现为畏寒怕冷、手足不温、神疲乏力、大便稀溏等。',
+        '痰湿质': '痰湿质是指体内痰湿凝聚，以黏滞重浊为主要特征的体质状态。常见表现为形体肥胖、口中黏腻、痰多、大便黏滞等。',
+        '湿热质': '湿热质是指体内湿热内蕴，以面垢油光、口苦苔黄腻为主要特征的体质状态。常见表现为面垢油光、口苦口干、大便黏滞、小便短赤等。',
+        '血瘀质': '血瘀质是指体内血液运行不畅，以肤色晦暗、舌质紫暗为主要特征的体质状态。常见表现为肤色晦暗、口唇紫暗、痛经、肢体麻木等。',
+        '气郁质': '气郁质是指气机郁滞，以情志抑郁、胸胁胀满为主要特征的体质状态。常见表现为情绪抑郁、胸胁胀满、善太息、失眠多梦等。'
+      };
+      
+      const dietAdviceMap = {
+        '气虚质': [
+          '多食用补气的食物，如黄芪、党参、山药、大枣、鸡肉、牛肉等',
+          '饮食宜温热，避免生冷食物',
+          '适量食用糯米、小米、黄豆等健脾益气的食物',
+          '避免过度节食和暴饮暴食'
+        ],
+        '血虚质': [
+          '多食用补血的食物，如红枣、桂圆、当归、阿胶、猪肝、菠菜等',
+          '饮食宜温热，避免生冷食物',
+          '适量食用黑芝麻、黑豆、红豆等养血的食物',
+          '避免过度劳累和思虑过度'
+        ],
+        '阴虚质': [
+          '多食用滋阴的食物，如银耳、百合、枸杞、梨、蜂蜜、甲鱼等',
+          '饮食宜清凉，避免辛辣刺激性食物',
+          '适量食用绿豆、冬瓜、西瓜等清热的食物',
+          '避免熬夜和过度劳累'
+        ],
+        '阳虚质': [
+          '多食用温阳的食物，如生姜、桂圆、羊肉、狗肉、核桃等',
+          '饮食宜温热，避免生冷食物',
+          '适量食用韭菜、葱、蒜等温阳的食物',
+          '避免久坐不动和过度劳累'
+        ],
+        '痰湿质': [
+          '多食用祛湿的食物，如薏米、红豆、冬瓜、白扁豆、山药等',
+          '饮食宜清淡，避免油腻和甜食',
+          '适量食用生姜、陈皮等化痰的食物',
+          '避免暴饮暴食和过度饮酒'
+        ],
+        '湿热质': [
+          '多食用清热祛湿的食物，如绿豆、苦瓜、黄瓜、西瓜、玉米须等',
+          '饮食宜清淡，避免辛辣油腻食物',
+          '适量食用冬瓜、丝瓜、芹菜等清热的食物',
+          '避免饮酒和过度劳累'
+        ],
+        '血瘀质': [
+          '多食用活血化瘀的食物，如山楂、桃仁、红花、黑木耳、丹参等',
+          '饮食宜温热，避免生冷食物',
+          '适量食用生姜、洋葱、大蒜等活血的食物',
+          '避免情绪抑郁和过度劳累'
+        ],
+        '气郁质': [
+          '多食用疏肝解郁的食物，如柑橘、薄荷、玫瑰花、佛手、香橼等',
+          '饮食宜清淡，避免辛辣刺激性食物',
+          '适量食用萝卜、金橘、橙子等理气的食物',
+          '避免情绪抑郁和过度思虑'
+        ]
+      };
+      
+      const lifestyleAdviceMap = {
+        '气虚质': [
+          '保持规律作息，早睡早起',
+          '适当进行轻度运动，如散步、太极拳、八段锦',
+          '避免过度劳累和剧烈运动',
+          '保持心情舒畅，避免过度紧张'
+        ],
+        '血虚质': [
+          '保持规律作息，保证充足睡眠',
+          '适当进行有氧运动，如散步、慢跑、瑜伽',
+          '避免过度劳累和思虑过度',
+          '保持心情舒畅，避免情绪波动'
+        ],
+        '阴虚质': [
+          '保持规律作息，避免熬夜',
+          '适当进行轻度运动，如散步、瑜伽、太极',
+          '避免剧烈运动和过度出汗',
+          '保持心情平和，避免情绪激动'
+        ],
+        '阳虚质': [
+          '保持规律作息，早睡晚起',
+          '适当进行体力活动，如散步、慢跑、太极',
+          '注意保暖，避免受凉',
+          '保持心情舒畅，避免情绪抑郁'
+        ],
+        '痰湿质': [
+          '保持规律作息，避免熬夜',
+          '适当进行有氧运动，如快走、慢跑、游泳',
+          '避免久坐不动和过度劳累',
+          '保持心情舒畅，避免情绪抑郁'
+        ],
+        '湿热质': [
+          '保持规律作息，避免熬夜',
+          '适当进行有氧运动，如快走、慢跑、游泳',
+          '保持环境通风干燥',
+          '保持心情舒畅，避免情绪激动'
+        ],
+        '血瘀质': [
+          '保持规律作息，避免熬夜',
+          '适当进行有氧运动，如快走、慢跑、舞蹈',
+          '保持心情舒畅，避免情绪抑郁',
+          '注意保暖，避免受凉'
+        ],
+        '气郁质': [
+          '保持规律作息，避免熬夜',
+          '适当进行有氧运动，如散步、慢跑、游泳',
+          '多参加社交活动，避免独处',
+          '保持心情舒畅，避免情绪抑郁'
+        ]
+      };
+      
+      const acupointAdviceMap = {
+        '气虚质': [
+          '足三里穴：位于膝盖外侧下方3寸，按揉5分钟，每日2次',
+          '气海穴：位于脐下1.5寸，按揉3分钟，每日1次',
+          '膻中穴：位于两乳头连线中点，按揉3分钟，每日1次'
+        ],
+        '血虚质': [
+          '三阴交穴：位于内踝尖上3寸，按揉5分钟，每日2次',
+          '血海穴：位于髌骨内上缘2寸，按揉3分钟，每日1次',
+          '神门穴：位于腕横纹尺侧端，按揉3分钟，每日1次'
+        ],
+        '阴虚质': [
+          '太溪穴：位于内踝尖与跟腱之间凹陷处，按揉5分钟，每日2次',
+          '涌泉穴：位于足底前三分之一处，按揉5分钟，每晚睡前',
+          '照海穴：位于内踝尖下方凹陷处，按揉3分钟，每日1次'
+        ],
+        '阳虚质': [
+          '关元穴：位于脐下3寸，按揉5分钟，每日1次',
+          '命门穴：位于第二腰椎棘突下，按揉3分钟，每日1次',
+          '肾俞穴：位于第二腰椎棘突下旁开1.5寸，按揉3分钟，每日1次'
+        ],
+        '痰湿质': [
+          '丰隆穴：位于外踝尖上8寸，按揉5分钟，每日2次',
+          '阴陵泉穴：位于胫骨内侧髁下方凹陷处，按揉3分钟，每日1次',
+          '中脘穴：位于脐上4寸，按揉3分钟，每日1次'
+        ],
+        '湿热质': [
+          '合谷穴：位于手背第一、二掌骨之间，按揉3分钟，每日2次',
+          '曲池穴：位于肘横纹外侧端，按揉3分钟，每日1次',
+          '内庭穴：位于足背第二、三趾间，按揉3分钟，每日1次'
+        ],
+        '血瘀质': [
+          '血海穴：位于髌骨内上缘2寸，按揉5分钟，每日2次',
+          '三阴交穴：位于内踝尖上3寸，按揉3分钟，每日1次',
+          '太冲穴：位于足背第一、二跖骨之间，按揉3分钟，每日1次'
+        ],
+        '气郁质': [
+          '太冲穴：位于足背第一、二跖骨之间，按揉5分钟，每日2次',
+          '膻中穴：位于两乳头连线中点，按揉3分钟，每日1次',
+          '期门穴：位于乳头直下第六肋间，按揉3分钟，每日1次'
+        ]
+      };
+      
+      document.getElementById('diagnosis-date').textContent = '诊断时间：' + new Date().toLocaleString();
+      document.getElementById('constitution-type').textContent = constitutionMap[analysisResult.constitution] || '平和质';
+      document.getElementById('health-status').textContent = healthStatusMap[analysisResult.constitution] || '良好';
+      document.getElementById('main-symptoms').textContent = analysisResult.symptoms.join('、');
+      document.getElementById('suggestions').textContent = suggestionsMap[analysisResult.constitution] || '保持良好作息';
+      document.getElementById('detailed-analysis').textContent = detailedAnalysisMap[analysisResult.constitution] || '根据症状分析，您的身体状况良好，未见明显异常。';
+      document.getElementById('constitution-description').textContent = constitutionDescriptionMap[analysisResult.constitution] || '平和质是中医理想的体质类型，表现为阴阳平衡、气血调和，身体机能正常，适应能力强。';
+      
+      const dietAdvice = document.getElementById('diet-advice');
+      dietAdvice.innerHTML = '';
+      (dietAdviceMap[analysisResult.constitution] || [
+        '饮食宜清淡，粗细搭配',
+        '多吃时令蔬菜水果',
+        '适量摄入蛋白质，如鱼、瘦肉、豆类',
+        '避免过食辛辣、油腻、生冷食物'
+      ]).forEach(advice => {
+        const li = document.createElement('li');
+        li.textContent = advice;
+        dietAdvice.appendChild(li);
+      });
+      
+      const lifestyleAdvice = document.getElementById('lifestyle-advice');
+      lifestyleAdvice.innerHTML = '';
+      (lifestyleAdviceMap[analysisResult.constitution] || [
+        '保持规律作息，早睡早起',
+        '适当运动，如散步、太极拳、八段锦',
+        '保持心情舒畅，避免过度劳累',
+        '注意保暖，根据季节变化调整衣物'
+      ]).forEach(advice => {
+        const li = document.createElement('li');
+        li.textContent = advice;
+        lifestyleAdvice.appendChild(li);
+      });
+      
+      const acupointAdvice = document.getElementById('acupoint-advice');
+      acupointAdvice.innerHTML = '';
+      (acupointAdviceMap[analysisResult.constitution] || [
+        '足三里穴：位于膝盖外侧下方3寸，按揉5分钟，每日2次',
+        '关元穴：位于脐下3寸，按揉3分钟，每日1次',
+        '涌泉穴：位于足底前三分之一处，按揉5分钟，每晚睡前'
+      ]).forEach(advice => {
+        const li = document.createElement('li');
+        li.textContent = advice;
+        acupointAdvice.appendChild(li);
+      });
+      
+      document.getElementById('result-section').style.display = 'block';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+    
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.age-selector')) {
+        hideYearPicker();
+      }
+    });
+    
+    document.getElementById('symptom-textarea').addEventListener('input', checkSubmitButton);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <title>面诊分析 - 中医健康状态智能评价小程序</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd 0%, #e8f5e9 100%);
+      min-height: 100vh;
+    }
+    .page-header {
+      background: linear-gradient(135deg, #1976d2, #0288d1);
+      color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 4px 20px rgba(25, 118, 210, 0.3);
+    }
+    .back-button {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .back-button:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.1);
+    }
+    .header-content {
+      flex: 1;
+    }
+    .header-title {
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-desc {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+    .tip-bar {
+      background: linear-gradient(90deg, #fff3e0, #ffe0b2);
+      color: #e65100;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      border-left: 4px solid #ff9800;
+    }
+    .tip-bar i {
+      font-size: 16px;
+    }
+    .diagnosis-container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      animation: fadeInUp 0.5s ease-out;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title i {
+      color: #1976d2;
+    }
+    .upload-box {
+      border: 3px dashed #1976d2;
+      border-radius: 16px;
+      padding: 50px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .upload-box:hover {
+      border-color: #0288d1;
+      background: linear-gradient(135deg, #bbdefb, #90caf9);
+      transform: scale(1.02);
+    }
+    .upload-icon {
+      font-size: 60px;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .upload-text {
+      font-size: 18px;
+      color: #1976d2;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .upload-tip {
+      font-size: 13px;
+      color: #757575;
+    }
+    .uploaded-image {
+      max-width: 100%;
+      max-height: 350px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    .upload-btn {
+      background: linear-gradient(135deg, #1976d2, #0288d1);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .upload-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(25, 118, 210, 0.4);
+    }
+    .analyzing-status {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 15px;
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      border-radius: 12px;
+      color: #1976d2;
+      font-weight: 500;
+    }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid #90caf9;
+      border-top-color: #1976d2;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .ai-result-box {
+      margin-top: 15px;
+      padding: 15px 20px;
+      background: #e3f2fd;
+      border-left: 4px solid #1976d2;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #0d47a1;
+    }
+    .ai-result-box b {
+      color: #1565c0;
+    }
+    .info-label {
+      font-size: 15px;
+      color: #424242;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-label i {
+      color: #1976d2;
+      width: 20px;
+    }
+    .gender-group {
+      display: flex;
+      gap: 15px;
+    }
+    .gender-btn {
+      flex: 1;
+      padding: 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background: white;
+      color: #616161;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .gender-btn i {
+      font-size: 20px;
+    }
+    .gender-btn:hover {
+      border-color: #1976d2;
+      color: #1976d2;
+    }
+    .gender-btn.active {
+      background: linear-gradient(135deg, #1976d2, #0288d1);
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+    }
+    .year-select-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .year-btn {
+      background: #f5f5f5;
+      border: 2px solid #e0e0e0;
+      padding: 12px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      color: #616161;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .year-btn:hover {
+      border-color: #1976d2;
+      background: #e3f2fd;
+    }
+    .age-text {
+      background: linear-gradient(135deg, #bbdefb, #90caf9);
+      color: #1565c0;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      display: none;
+    }
+    .textarea {
+      width: 100%;
+      min-height: 100px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 15px;
+      font-family: inherit;
+      resize: vertical;
+      transition: all 0.3s;
+    }
+    .textarea:focus {
+      outline: none;
+      border-color: #1976d2;
+      box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .feature-item {
+      padding: 14px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      text-align: center;
+      color: #616161;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+      background: white;
+    }
+    .feature-item:hover {
+      border-color: #64b5f6;
+      background: #e3f2fd;
+    }
+    .feature-item.active {
+      border-color: #1976d2;
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      color: #1976d2;
+      font-weight: 500;
+      transform: scale(1.02);
+    }
+    .submit-section {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #1976d2, #0288d1);
+      color: white;
+      border: none;
+      padding: 16px 60px;
+      border-radius: 35px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(25, 118, 210, 0.35);
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .submit-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 35px rgba(25, 118, 210, 0.45);
+    }
+    .submit-btn:active {
+      transform: translateY(-2px);
+    }
+    .year-picker {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: none;
+      animation: fadeIn 0.3s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .year-picker-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 24px 24px 0 0;
+      padding: 24px;
+      max-height: 75vh;
+      overflow-y: auto;
+      animation: slideUp 0.3s;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .year-picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+    .year-picker-title {
+      font-size: 18px;
+      color: #333;
+      font-weight: 600;
+    }
+    .year-picker-close {
+      background: #f5f5f5;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #666;
+      transition: all 0.3s;
+    }
+    .year-picker-close:hover {
+      background: #e0e0e0;
+    }
+    .year-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .year-option {
+      padding: 14px 8px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      text-align: center;
+      font-size: 15px;
+      color: #424242;
+      transition: all 0.3s;
+    }
+    .year-option:hover {
+      border-color: #1976d2;
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+    .result-card {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #1976d2;
+    }
+    .result-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1976d2;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .result-text {
+      padding: 8px 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #424242;
+    }
+    .result-label {
+      font-weight: 500;
+      color: #1565c0;
+    }
+    .loading-page {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      display: none;
+    }
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid #e3f2fd;
+      border-top: 5px solid #1976d2;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loading-text {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #1976d2;
+      font-weight: 500;
+    }
+    .info-item {
+      margin-bottom: 24px;
+    }
+    .survey-section {
+      margin-top: 20px;
+    }
+    .survey-progress {
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1976d2, #0288d1);
+      transition: width 0.3s;
+    }
+    .progress-text {
+      display: block;
+      text-align: right;
+      margin-top: 5px;
+      color: #1976d2;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .question-item {
+      background: #e3f2fd;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+    .question-text {
+      font-size: 16px;
+      color: #1565c0;
+      font-weight: 500;
+      margin-bottom: 15px;
+      display: block;
+    }
+    .question-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .option-item:hover {
+      background: #bbdefb;
+    }
+    .option-score {
+      color: #1976d2;
+      font-weight: 500;
+      margin-left: auto;
+    }
+    .question-tip {
+      display: block;
+      margin-top: 10px;
+      color: #999;
+      font-size: 12px;
+      font-style: italic;
+    }
+    .survey-navigation {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .nav-btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .nav-btn.prev {
+      background: #f5f5f5;
+      color: #666;
+    }
+    .nav-btn.prev:hover:not(:disabled) {
+      background: #e0e0e0;
+    }
+    .nav-btn.next {
+      background: linear-gradient(135deg, #1976d2, #0288d1);
+      color: white;
+      box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+    }
+    .nav-btn.next:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+    }
+    .nav-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .survey-result {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .stat-item {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1976d2;
+      display: block;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #999;
+    }
+    .result-desc {
+      font-size: 14px;
+      color: #1565c0;
+      line-height: 1.7;
+    }
+      z-index: 1001;
+    }
+    
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #009958;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      margin-top: 20px;
+      color: #666;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-header">
+    <button class="back-button" onclick="window.location.href='../../index.html'">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <div class="header-content">
+      <div class="header-title">
+        <i class="fas fa-user-circle"></i> 中医面诊
+      </div>
+      <div class="header-desc">通过面部特征分析您的健康状况</div>
+    </div>
+  </div>
+  
+  <div class="tip-bar">
+    <i class="fas fa-lightbulb"></i>
+    <span>请确保面部照片清晰，光线充足，面部正对镜头</span>
+  </div>
+  
+  <div class="diagnosis-container">
+    <div class="card">
+      <div class="card-title">
+        <i class="fas fa-camera"></i> 上传面部照片
+      </div>
+      <div style="text-align: center;">
+        <div class="upload-box" id="upload-box">
+          <img id="preview-image" class="uploaded-image" style="display: none;" />
+          <div id="upload-placeholder">
+            <div class="upload-icon">😊</div>
+            <div class="upload-text">点击上传面部照片</div>
+            <div class="upload-tip">请拍摄正面免冠照片</div>
+          </div>
+        </div>
+        <input type="file" id="image-input" accept="image/*" capture="camera" style="display: none;" />
+        <button class="upload-btn" onclick="document.getElementById('image-input').click()">
+          <i class="fas fa-upload"></i> 上传照片
+        </button>
+        
+        <div class="analyzing-status" id="analyzing-status">
+          <div class="spinner"></div>
+          <span>AI正在分析面色...</span>
+        </div>
+        
+        <div class="ai-result-box" id="ai-result-box" style="display: none;">
+          <div id="ai-analysis-result"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card" id="info-card" style="display: none;">
+      <div class="card-title">
+        <i class="fas fa-user-edit"></i> 填写基本信息
+      </div>
+      <div class="info-item">
+        <div class="info-label">
+          <i class="fas fa-user"></i> 选择性别
+        </div>
+        <div class="gender-group">
+          <button class="gender-btn" id="gender-male" onclick="selectGender('男')">
+            <i class="fas fa-mars"></i> 男
+          </button>
+          <button class="gender-btn" id="gender-female" onclick="selectGender('女')">
+            <i class="fas fa-venus"></i> 女
+          </button>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <div class="info-label">
+          <i class="fas fa-calendar-alt"></i> 选择年龄
+        </div>
+        <div class="year-select-wrapper">
+          <button class="year-btn" id="year-select-btn" onclick="showYearPicker()">
+            <i class="fas fa-chevron-down"></i> 点击选择
+          </button>
+          <span class="age-text" id="age-display"></span>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <div class="info-label">
+          <i class="fas fa-comment-alt"></i> 面部状态描述
+        </div>
+        <textarea class="textarea" id="face-description" placeholder="请简要描述您面部的不适或特征..."></textarea>
+      </div>
+    </div>
+    
+    <div class="year-picker" id="year-picker">
+      <div class="year-picker-content">
+        <div class="year-picker-header">
+          <div class="year-picker-title">
+            <i class="fas fa-calendar-alt"></i> 选择年龄
+          </div>
+          <button class="year-picker-close" onclick="hideYearPicker()">取消</button>
+        </div>
+        <div class="year-options" id="year-options"></div>
+      </div>
+    </div>
+    
+    <div class="card" id="feature-card" style="display: none;">
+      <div class="card-title">
+        <i class="fas fa-list-check"></i> 选择面部特征
+      </div>
+      <div class="feature-grid" id="feature-grid"></div>
+    </div>
+    
+    <!-- 提交按钮 -->
+    <div class="submit-section" id="submit-section" style="display: none;">
+      <button class="submit-btn" onclick="handleSubmit()">开始诊断</button>
+    </div>
+    
+    <!-- 诊断结果预览 -->
+    <div class="result-preview" id="result-preview" style="display: none;">
+      <div class="result-header">
+        <span class="result-title">诊断结果预览</span>
+        <span class="result-date" id="result-date"></span>
+      </div>
+      <div class="result-content">
+        <div class="result-card">
+          <h4>面部分析</h4>
+          <p class="result-text"><span class="result-label">面色：</span><span id="face-color-result">红润有光泽</span></p>
+          <p class="result-text"><span class="result-label">面部特征：</span><span id="face-features-result">健康状态良好</span></p>
+        </div>
+        <div class="result-card">
+          <h4>健康评估</h4>
+          <p class="result-text"><span class="result-label">整体状态：</span><span id="overall-condition-result">基本良好</span></p>
+          <p class="result-text"><span class="result-label">体质类型：</span><span id="constitution-type-result">平和质</span></p>
+          <p class="result-text"><span class="result-label">注意事项：</span><span id="attention-points-result">保持良好作息</span></p>
+        </div>
+        <div class="result-card">
+          <h4>调理建议</h4>
+          <p class="result-text" id="health-advice-1">均衡饮食，多吃蔬菜水果</p>
+          <p class="result-text" id="health-advice-2">保持适量运动，增强体质</p>
+          <p class="result-text" id="health-advice-3">保持充足睡眠，避免熬夜</p>
+        </div>
+        <div class="result-card">
+          <h4>按摩穴位建议</h4>
+          <p class="result-text"><span class="result-label">穴位按摩：</span><span id="acupoint-massage">可按摩内关穴、足三里穴等保健穴位，增强体质</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 加载页面 -->
+  <div id="loading-page" class="loading-page" style="display: none;">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在进行面诊分析...</div>
+  </div>
+  
+  <script>
+    // 全局变量
+    let imagePath = '';
+    let selectedGender = '';
+    let selectedYear = null;
+    let faceFeatures = [
+      { id: 1, name: '面色红润' },
+      { id: 2, name: '面色苍白' },
+      { id: 3, name: '面色萎黄' },
+      { id: 4, name: '面部痤疮' },
+      { id: 5, name: '眼袋明显' },
+      { id: 6, name: '黑眼圈' },
+      { id: 7, name: '面部出油' },
+      { id: 8, name: '皮肤干燥' }
+    ];
+    let selectedFeatures = [];
+    
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 监听文件选择
+      document.getElementById('image-input').addEventListener('change', handleImageUpload);
+      // 初始化年份选择器
+      initYearPicker();
+      // 初始化面部特征选择
+      initFaceFeatures();
+    });
+    
+    let analyzedFaceFeatures = null;
+    
+    function rgbToHsv(r, g, b) {
+      r = r / 255; g = g / 255; b = b / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      const d = max - min;
+      let h = 0, s = max > 0 ? d / max : 0, v = max;
+      if (max !== min) {
+        switch (max) {
+          case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+          case g: h = ((b - r) / d + 2) / 6; break;
+          case b: h = ((r - g) / d + 4) / 6; break;
+        }
+      }
+      return { h: h * 360, s: s * 100, v: v * 100 };
+    }
+    
+    function rgbToLab(r, g, b) {
+      r = r > 10 ? Math.pow((r + 0.055) / 1.055, 2.4) : r / 12.92;
+      g = g > 10 ? Math.pow((g + 0.055) / 1.055, 2.4) : g / 12.92;
+      b = b > 10 ? Math.pow((b + 0.055) / 1.055, 2.4) : b / 12.92;
+      const x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+      const y = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 1.00000;
+      const z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+      const fx = x > 0.008856 ? Math.pow(x, 1/3) : 7.787 * x + 16/116;
+      const fy = y > 0.008856 ? Math.pow(y, 1/3) : 7.787 * y + 16/116;
+      const fz = z > 0.008856 ? Math.pow(z, 1/3) : 7.787 * z + 16/116;
+      return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+    }
+    
+    function isFaceSkinRegion(r, g, b) {
+      const avg = (r + g + b) / 3;
+      if (avg < 20 || avg > 253) return false;
+      if (r < 40 && g < 40 && b < 40) return false;
+      if (r < g - 30 || r < b - 30) return false;
+      const hsv = rgbToHsv(r, g, b);
+      const isSkinTone = (hsv.h > 310 || hsv.h < 70) && hsv.s > 3 && hsv.s < 85;
+      const isGeneralSkin = r > 70 && g > 40 && b > 30 && r >= g && r >= b;
+      return isSkinTone || isGeneralSkin;
+    }
+    
+    function classifyFaceColor(lab, hsv, regionName) {
+      const { L, a, b } = lab;
+      if (hsv.s > 55 && a > 28) {
+        return { type: 'red', name: '面色红赤', score: 88, region: regionName };
+      }
+      if (b > 25 && hsv.h > 20 && hsv.h < 70) {
+        return { type: 'yellow', name: '面色萎黄', score: 85, region: regionName };
+      }
+      if (a > 18 && b > 12 && hsv.s > 35) {
+        return { type: 'purple', name: '面色青紫', score: 82, region: regionName };
+      }
+      if (L > 72 && hsv.s < 22) {
+        return { type: 'pale', name: '面色苍白', score: 80, region: regionName };
+      }
+      if (L < 42 && hsv.s < 28) {
+        return { type: 'dark', name: '面色黧黑', score: 78, region: regionName };
+      }
+      if (hsv.s < 15 && L > 65) {
+        return { type: 'pale-white', name: '面色㿠白', score: 75, region: regionName };
+      }
+      return { type: 'normal', name: '面色红润', score: 90, region: regionName };
+    }
+    
+    function analyzeFaceImage(imageSrc, callback) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        const maxSize = 450;
+        let width = img.width, height = img.height;
+        const scale = Math.min(maxSize / width, maxSize / height, 1);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+        
+        canvas.width = width;
+        canvas.height = height;
+        ctx.drawImage(img, 0, 0, width, height);
+        
+        const imageData = ctx.getImageData(0, 0, width, height);
+        const data = imageData.data;
+        
+        const faceRegions = {
+          forehead: { x: Math.floor(width * 0.3), y: Math.floor(height * 0.1), w: Math.floor(width * 0.4), h: Math.floor(height * 0.2), name: '额区(心)' },
+          leftCheek: { x: Math.floor(width * 0.1), y: Math.floor(height * 0.35), w: Math.floor(width * 0.25), h: Math.floor(height * 0.25), name: '左颊(肝)' },
+          rightCheek: { x: Math.floor(width * 0.65), y: Math.floor(height * 0.35), w: Math.floor(width * 0.25), h: Math.floor(height * 0.25), name: '右颊(肺)' },
+          nose: { x: Math.floor(width * 0.4), y: Math.floor(height * 0.35), w: Math.floor(width * 0.2), h: Math.floor(height * 0.3), name: '鼻区(脾)' },
+          chin: { x: Math.floor(width * 0.35), y: Math.floor(height * 0.7), w: Math.floor(width * 0.3), h: Math.floor(height * 0.2), name: '颏区(肾)' }
+        };
+        
+        const regionResults = {};
+        let overallCounts = { normal: 0, pale: 0, red: 0, yellow: 0, purple: 0, dark: 0, 'pale-white': 0 };
+        
+        Object.keys(faceRegions).forEach(key => {
+          const region = faceRegions[key];
+          const regionStats = { normal: 0, pale: 0, red: 0, yellow: 0, purple: 0, dark: 0, 'pale-white': 0 };
+          let validPixels = 0;
+          
+          for (let dy = 0; dy < region.h; dy += 2) {
+            for (let dx = 0; dx < region.w; dx += 2) {
+              const px = region.x + dx;
+              const py = region.y + dy;
+              if (px < 0 || px >= width || py < 0 || py >= height) continue;
+              
+              const idx = (py * width + px) * 4;
+              const pr = data[idx], pg = data[idx + 1], pb = data[idx + 2];
+              
+              if (!isFaceSkinRegion(pr, pg, pb)) continue;
+              
+              const hsv = rgbToHsv(pr, pg, pb);
+              const lab = rgbToLab(pr, pg, pb);
+              
+              validPixels++;
+              const colorResult = classifyFaceColor(lab, hsv, region.name);
+              regionStats[colorResult.type]++;
+            }
+          }
+          
+          const total = Object.values(regionStats).reduce((a, b) => a + b, 0) || 1;
+          const ratios = {};
+          Object.keys(regionStats).forEach(t => ratios[t] = regionStats[t] / total);
+          
+          let regionType = 'normal';
+          if (ratios.red > 0.25) regionType = 'red';
+          else if (ratios.yellow > 0.2) regionType = 'yellow';
+          else if (ratios.purple > 0.18) regionType = 'purple';
+          else if (ratios.pale > 0.35) regionType = 'pale';
+          else if (ratios['pale-white'] > 0.3) regionType = 'pale-white';
+          else if (ratios.dark > 0.15) regionType = 'dark';
+          
+          regionResults[key] = {
+            name: region.name,
+            type: regionType,
+            ratios: ratios,
+            validPixels: validPixels
+          };
+          
+          Object.keys(regionStats).forEach(t => overallCounts[t] += regionStats[t]);
+        });
+        
+        const overallTotal = Object.values(overallCounts).reduce((a, b) => a + b, 0) || 1;
+        const overallRatios = {};
+        Object.keys(overallCounts).forEach(t => overallRatios[t] = overallCounts[t] / overallTotal);
+        
+        let overallType = 'normal';
+        let overallName = '面色均匀有光泽';
+        if (overallRatios.red > 0.25) {
+          overallType = 'red';
+          overallName = '面色红赤';
+        } else if (overallRatios.yellow > 0.22) {
+          overallType = 'yellow';
+          overallName = '面色发黄';
+        } else if (overallRatios.purple > 0.18) {
+          overallType = 'purple';
+          overallName = '面色青紫';
+        } else if (overallRatios.pale > 0.35) {
+          overallType = 'pale';
+          overallName = '面色苍白';
+        } else if (overallRatios['pale-white'] > 0.3) {
+          overallType = 'pale-white';
+          overallName = '面色㿠白';
+        } else if (overallRatios.dark > 0.15) {
+          overallType = 'dark';
+          overallName = '面色偏暗';
+        }
+        
+        analyzedFaceFeatures = {
+          overall: { type: overallType, name: overallName, ratios: overallRatios },
+          regions: regionResults,
+          confidence: Math.max(...Object.values(overallRatios))
+        };
+        
+        if (callback) callback(analyzedFaceFeatures);
+      };
+      img.src = imageSrc;
+    }
+    
+    // 处理图片上传
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          imagePath = e.target.result;
+          document.getElementById('preview-image').src = imagePath;
+          document.getElementById('preview-image').style.display = 'block';
+          document.getElementById('upload-placeholder').style.display = 'none';
+          
+          document.getElementById('analyzing-status').style.display = 'flex';
+          
+          analyzeFaceImage(imagePath, function(features) {
+            document.getElementById('analyzing-status').style.display = 'none';
+            document.getElementById('info-card').style.display = 'block';
+            
+            const overallName = features.overall?.name || '面色均匀有光泽';
+            const confidence = Math.round((features.confidence || 0.7) * 100);
+            
+            let regionInfo = '';
+            if (features.regions) {
+              const abnormalRegions = [];
+              Object.keys(features.regions).forEach(key => {
+                const region = features.regions[key];
+                if (region.type !== 'normal' && region.validPixels > 10) {
+                  abnormalRegions.push(region.name);
+                }
+              });
+              if (abnormalRegions.length > 0) {
+                regionInfo = '<br><small style="color:#666">异常区域: ' + abnormalRegions.join(', ') + '</small>';
+              }
+            }
+            
+            document.getElementById('ai-analysis-result').innerHTML = 
+              '<i class="fas fa-check-circle" style="color:#1976d2"></i> AI智能分析完成 | 置信度: <b>' + confidence + '%</b><br>' +
+              '面色: <b style="color:#e91e63">' + overallName + '</b>' + regionInfo;
+            document.getElementById('ai-result-box').style.display = 'block';
+          });
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    // 选择性别
+    function selectGender(gender) {
+      selectedGender = gender;
+      document.getElementById('gender-male').className = 'gender-btn' + (gender === '男' ? ' active' : '');
+      document.getElementById('gender-female').className = 'gender-btn' + (gender === '女' ? ' active' : '');
+      checkSubmitButton();
+    }
+    
+    // 初始化年份选择器
+    function initYearPicker() {
+      const currentYear = new Date().getFullYear();
+      const yearOptions = document.getElementById('year-options');
+      
+      // 生成1-100岁的年份选项
+      for (let age = 1; age <= 100; age++) {
+        const year = currentYear - age;
+        const button = document.createElement('button');
+        button.textContent = age + '岁';
+        button.style.padding = '8px';
+        button.style.border = '1px solid #ddd';
+        button.style.borderRadius = '4px';
+        button.style.backgroundColor = '#fff';
+        button.onclick = function() {
+          selectedYear = age;
+          document.getElementById('age-display').textContent = age + '岁';
+          document.getElementById('age-display').style.display = 'inline-block';
+          document.getElementById('year-select-btn').style.display = 'none';
+          hideYearPicker();
+          checkSubmitButton();
+        };
+        yearOptions.appendChild(button);
+      }
+    }
+    
+    // 显示年份选择器
+    function showYearPicker() {
+      document.getElementById('year-picker').style.display = 'block';
+    }
+    
+    // 隐藏年份选择器
+    function hideYearPicker() {
+      document.getElementById('year-picker').style.display = 'none';
+    }
+    
+    // 初始化面部特征选择
+    function initFaceFeatures() {
+      const featureGrid = document.getElementById('feature-grid');
+      
+      faceFeatures.forEach(feature => {
+        const featureItem = document.createElement('div');
+        featureItem.className = 'feature-item';
+        featureItem.textContent = feature.name;
+        featureItem.setAttribute('data-id', feature.id);
+        featureItem.onclick = function() {
+          toggleFeature(feature.id);
+        };
+        featureGrid.appendChild(featureItem);
+      });
+    }
+    
+    // 切换面部特征选择
+    function toggleFeature(featureId) {
+      const index = selectedFeatures.indexOf(featureId);
+      if (index > -1) {
+        selectedFeatures.splice(index, 1);
+        const element = document.querySelector(`.feature-item[data-id="${featureId}"]`);
+        element.classList.remove('active');
+      } else {
+        selectedFeatures.push(featureId);
+        const element = document.querySelector(`.feature-item[data-id="${featureId}"]`);
+        element.classList.add('active');
+      }
+    }
+    
+    // 检查是否可以显示提交按钮
+    function checkSubmitButton() {
+      if (imagePath && selectedGender && selectedYear) {
+        document.getElementById('submit-section').style.display = 'block';
+      }
+    }
+    
+    // 生成诊断结果
+    function generateDiagnosisResult() {
+      const now = new Date();
+      document.getElementById('result-date').textContent = now.getFullYear() + '-' + 
+        (now.getMonth() + 1).toString().padStart(2, '0') + '-' + 
+        now.getDate().toString().padStart(2, '0') + ' ' + 
+        now.getHours().toString().padStart(2, '0') + ':' + 
+        now.getMinutes().toString().padStart(2, '0');
+      
+      let faceColor = '红润有光泽';
+      let faceFeaturesResult = '健康状态良好';
+      let overallCondition = '基本良好';
+      let constitutionType = '平和质';
+      let attentionPoints = '保持良好作息';
+      let advice1 = '均衡饮食，多吃蔬菜水果，保证营养均衡';
+      let advice2 = '保持适量运动，每天至少30分钟中等强度活动';
+      let advice3 = '保持充足睡眠，建议每晚7-8小时高质量睡眠';
+      let acupointMassage = '可按摩内关穴、足三里穴等保健穴位，增强体质';
+      
+      if (analyzedFaceFeatures) {
+        const colorType = analyzedFaceFeatures.overall?.type || 'normal';
+        const colorName = analyzedFaceFeatures.overall?.name || '面色红润';
+        const regions = analyzedFaceFeatures.regions || {};
+        
+        faceColor = colorName + ' - ';
+        
+        let organAnalysis = [];
+        if (regions.forehead && regions.forehead.type !== 'normal') {
+          organAnalysis.push('额区异常，可能心经有热');
+        }
+        if (regions.leftCheek && regions.leftCheek.type !== 'normal') {
+          organAnalysis.push('左颊异常，可能肝气不舒');
+        }
+        if (regions.rightCheek && regions.rightCheek.type !== 'normal') {
+          organAnalysis.push('右颊异常，可能肺气不足');
+        }
+        if (regions.nose && regions.nose.type !== 'normal') {
+          organAnalysis.push('鼻区异常，可能脾胃失调');
+        }
+        if (regions.chin && regions.chin.type !== 'normal') {
+          organAnalysis.push('颏区异常，可能肾气不足');
+        }
+        
+        if (organAnalysis.length > 0) {
+          faceFeaturesResult = organAnalysis.join('；');
+        }
+        
+        if (colorType === 'pale' || colorType === 'pale-white') {
+          faceColor += '气血不足，阳气虚弱';
+          faceFeaturesResult = '面色苍白，可能气血两虚';
+          overallCondition = '需要调理';
+          constitutionType = '气血两虚质';
+          attentionPoints = '注意补气养血，温阳健脾';
+          advice1 = '多食用补气养血的食物，如红枣、桂圆、阿胶、黑芝麻、黄芪党参炖鸡等';
+          advice2 = '适量食用瘦肉、动物肝脏等富含铁质的食物，配合维生素C促进吸收';
+          advice3 = '避免过度劳累，保证充分休息，可适当进行温和运动如散步、太极拳、八段锦等';
+          acupointMassage = '建议按摩关元穴、气海穴、血海穴、足三里穴，每个穴位按揉3-5分钟，每日2次，用艾灸效果更佳';
+        } else if (colorType === 'yellow') {
+          faceColor += '脾胃不和，湿热内蕴';
+          faceFeaturesResult = '面色萎黄，可能脾胃功能失调';
+          overallCondition = '需要关注';
+          constitutionType = '脾虚湿盛质';
+          attentionPoints = '注意调理脾胃，清热利湿';
+          advice1 = '饮食规律，避免暴饮暴食，少吃生冷油腻食物，可饮茵陈茶';
+          advice2 = '多食用健脾利湿的食物，如山药、薏米、莲子、大枣、赤小豆等';
+          advice3 = '保持心情舒畅，适当进行腹部按摩促进消化，避免忧思过度';
+          acupointMassage = '建议按摩足三里穴、中脘穴、脾俞穴、阴陵泉，每个穴位按揉3分钟，每日2次';
+        } else if (colorType === 'red') {
+          faceColor += '热象明显，心火肺热';
+          faceFeaturesResult = '面色偏红，可能热邪内盛';
+          overallCondition = '需要关注';
+          constitutionType = '实热质';
+          attentionPoints = '注意清热解毒，清心泻火';
+          advice1 = '饮食清淡，避免辛辣刺激性食物，少吃油腻甜食，多饮菊花茶';
+          advice2 = '多喝水，多吃清热利湿的食物，如绿豆、冬瓜、苦瓜、西瓜等';
+          advice3 = '保持面部清洁，避免熬夜，保持大便通畅，控制情绪';
+          acupointMassage = '建议按摩合谷穴、曲池穴、内庭穴、太冲穴，每个穴位按揉3分钟，用泻法，每日2次';
+        } else if (colorType === 'purple') {
+          faceColor += '气血瘀滞，经络不通';
+          faceFeaturesResult = '面色青紫，可能气血瘀阻';
+          overallCondition = '需要调理';
+          constitutionType = '血瘀质';
+          attentionPoints = '注意活血化瘀，通络止痛';
+          advice1 = '多食用活血化瘀的食物，如黑木耳、红枣、桃仁、玫瑰花、丹参茶等';
+          advice2 = '保持适当运动，如快走、瑜伽、舞蹈等促进血液循环';
+          advice3 = '保证充足睡眠，避免熬夜，保持心情舒畅，避免气滞';
+          acupointMassage = '建议按摩血海穴、三阴交穴、太冲穴、合谷穴，每个穴位按揉3分钟，每日2次';
+        } else if (colorType === 'dark') {
+          faceColor += '肾气不足，寒凝血瘀';
+          faceFeaturesResult = '面色暗哑，可能肾虚或血瘀';
+          overallCondition = '需要调理';
+          constitutionType = '肾阳虚质';
+          attentionPoints = '注意温补肾阳，散寒通脉';
+          advice1 = '多食温热食物，如羊肉、核桃、桂圆、生姜、枸杞等，忌生冷';
+          advice2 = '注意保暖，尤其是腰部和下肢，可常泡脚、艾灸';
+          advice3 = '保持规律作息，早睡早起，避免熬夜伤肾';
+          acupointMassage = '建议艾灸关元穴、命门穴、肾俞穴、涌泉穴，每日坚持效果佳';
+        } else {
+          faceColor += '气血调和，身体健康';
+        }
+      }
+      
+      document.getElementById('face-color-result').textContent = faceColor;
+      document.getElementById('face-features-result').textContent = faceFeaturesResult;
+      document.getElementById('overall-condition-result').textContent = overallCondition;
+      document.getElementById('constitution-type-result').textContent = constitutionType;
+      document.getElementById('attention-points-result').textContent = attentionPoints;
+      document.getElementById('health-advice-1').textContent = advice1;
+      document.getElementById('health-advice-2').textContent = advice2;
+      document.getElementById('health-advice-3').textContent = advice3;
+      document.getElementById('acupoint-massage').textContent = acupointMassage;
+    }
+    
+    // 提交诊断
+    function handleSubmit() {
+      document.getElementById('loading-page').style.display = 'flex';
+      
+      // 模拟诊断过程
+      setTimeout(function() {
+        document.getElementById('loading-page').style.display = 'none';
+        generateDiagnosisResult();
+        document.getElementById('result-preview').style.display = 'block';
+        
+        // 存储结果到本地
+        localStorage.setItem('faceDiagnosisResult', JSON.stringify({
+          imagePath: imagePath,
+          gender: selectedGender,
+          age: selectedYear,
+          description: document.getElementById('face-description').value,
+          features: selectedFeatures,
+          date: new Date().toLocaleString()
+        }));
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

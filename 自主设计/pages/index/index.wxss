@@ -1,0 +1,225 @@
+
+.tongue-page {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f5f7fa;
+  text-align: center;
+}
+
+/* 学校信息区域 */
+.school-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.school-logo {
+  width: 60px;
+  height: 60px;
+  margin-right: 15px;
+  border-radius: 8px;
+}
+
+.school-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.school-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.school-department {
+  font-size: 16px;
+  color: #666;
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin: 20px 0;
+  text-align: center;
+}
+
+/* 上传容器 */
+.upload-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 上传的图片 */
+.uploaded-image {
+  position: relative;
+  margin-top: 10px;
+}
+
+.uploaded-img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #409eff;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* 主要按钮样式 */
+.primary-button {
+  width: 80%;
+  max-width: 300px;
+  height: 45px;
+  font-size: 16px;
+}
+.custom-input {
+  border: 1px solid #d1d5da !important;
+  border-radius: 8px;
+  height: 35px;
+}
+
+.step-item {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.step-title {
+  color: #409eff;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.example-img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px dashed #ccc;
+}
+
+.info-card {
+  background-color: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin: 20px 0;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 16px;
+}
+
+.gender-group {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  margin-top: 10px;
+}
+
+.gender-group radio-group {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+
+.gender-item {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #d1d5da;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background-color: white;
+  transition: all 0.2s ease;
+}
+
+.gender-item:hover {
+  border-color: #409eff;
+  background-color: #f8f9fa;
+}
+
+.gender-text {
+  font-size: 14px;
+  color: #374151;
+  margin-left: 8px;
+}
+
+.age-input {
+  margin-bottom: 16px;
+}
+
+.label {
+  font-size: 14px;
+  color: #374151;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5da;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #374151;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: #409eff;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+.button-group {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  padding-bottom: 50px;
+}
+
+.upload-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.step-item {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.step-item .upload-container {
+  text-align: center;
+}
+
+

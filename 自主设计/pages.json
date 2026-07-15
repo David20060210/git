@@ -1,0 +1,115 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "中医智能诊断"
+      }
+    },
+    {
+      "path": "pages/login/login",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/forget-password/forget-password",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/tongue-diagnosis/tongue-diagnosis",
+      "style": {
+        "navigationBarTitleText": "舌诊"
+      }
+    },
+    {
+      "path": "pages/eye-diagnosis/eye-diagnosis",
+      "style": {
+        "navigationBarTitleText": "眼诊"
+      }
+    },
+    {
+      "path": "pages/face-diagnosis/face-diagnosis",
+      "style": {
+        "navigationBarTitleText": "面诊"
+      }
+    },
+    {
+      "path": "pages/hand-diagnosis/hand-diagnosis",
+      "style": {
+        "navigationBarTitleText": "手诊"
+      }
+    },
+    {
+      "path": "pages/voice-diagnosis/voice-diagnosis",
+      "style": {
+        "navigationBarTitleText": "语音诊断"
+      }
+    },
+    {
+      "path": "pages/inquiry-diagnosis/inquiry-diagnosis",
+      "style": {
+        "navigationBarTitleText": "问诊"
+      }
+    },
+    {
+      "path": "pages/result/result",
+      "style": {
+        "navigationBarTitleText": "舌诊报告"
+      }
+    },
+    {
+      "path": "pages/test/test",
+      "style": {
+        "navigationBarTitleText": "健康问卷"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": ""
+      }
+    },
+    {
+      "path": "pages/test-result/test-result",
+      "style": {
+        "navigationBarTitleText": "问卷结果"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#909399",
+    "selectedColor": "#1296db",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "static/tongue.png",
+        "selectedIconPath": "static/tongue-selected.png",
+        "text": "诊断"
+      },
+      {
+        "pagePath": "pages/test/test",
+        "iconPath": "static/test.png",
+        "selectedIconPath": "static/test-selected.png",
+        "text": "问卷"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "iconPath": "static/mine.png",
+        "selectedIconPath": "static/mine-selected.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "中医智能诊断",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "uniIdRouter": {}
+}

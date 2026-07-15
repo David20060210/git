@@ -1,0 +1,137 @@
+<!-- 转换自Vue模板 -->
+
+  <view>
+  <view class="container" wx:if="{{!empty}}">
+    <!-- 头部Logo -->
+    <view class="toplogoBox">
+<!--      <image src="https://www.codefut.cn/wenjuan/wenjuan_icon.png" class="toplogo"></image>-->
+      <image src="https://www.codefut.cn/wenjuan/tips.png" class="toprightimg"></image>
+    </view>
+
+    <!-- 标题与体质图标 -->
+    <view class="hf-home-title-conent">
+      <view class="hf-home-title-conent-title">
+        <image src="{{wenjuanResult.picUrl}}"  style="height: 77px"/>
+      </view>
+
+      <!-- 兼有体质提示 -->
+      <view class="hf-home-top-tizhi">
+      <view class="jianyoutizhi">
+        <view class="jianyoutizhibox">
+          <text class="jianyoutizhitext">兼有体质</text>
+          <text class="jianyoutizhilist">{{ wenjuanResult.jianyou_str }}</text>
+        </view>
+      </view>
+      </view>
+    </view>
+
+    <!-- 柱状图 -->
+    <view class="hf-home-title-chart">
+      <view class="hf-home-title-chart-tu">
+        <view wx:for="{{scoreResult}}" wx:for-item="(score, index)" :key="index" class="hf-home-title-chart-item">
+          <view class="hf-home-title-chart-zhu-bag" style="{{{ height: 100-(score.score) + 'px' }}}"></view>
+          <view class="{{['hf-home-title-chart-zhu', { 'zhu-color1': score.active }]}}" style="{{{ height: score.score + 'px' }}}"></view>
+          <view class="hf-home-title-chart-zi">{{ score.label }}</view>
+        </view>
+<!--        <div class="panding">-->
+<!--          <span>判定</span>-->
+<!--        </div>-->
+      </view>
+    </view>
+
+    <!-- 测评分数 -->
+    <view class="ceshibox">
+      <view class="ceshiWrapss">
+        <view class="ceshipingfen">
+          <span class="ceshifenshu">{{ wenjuanResult.test_score }}</span>
+          <span class="fenshu">分</span>
+        </view>
+        <div class="ceshiyouxiu">
+          <span>你的体质在 {{ wenjuanResult.ageGroup }} 岁的{{wenjuanResult.gender}}性中,
+            <span style="color: #DE4938;  font-weight: 500;">优于{{ wenjuanResult.win_over_people_rate }}%</span>的人。
+          </span>
+        </div>
+      </view>
+      <div class="hf-home-title-chart-bottom-content">
+        {{ wenjuanResult.description }}
+      </div>
+    </view>
+
+    <!-- 定位信息 -->
+    <div class="dingwei">
+      <div class="hf-home-title-chart-bottom-div">本测试来自中华中医药学会颁布的国家标准</div>
+    </div>
+
+    <!-- 问答列表 -->
+    <view class="result-list">
+      <view wx:for="{{wenjuanResult.explain}}" wx:for-item="(faq, index)" :key="index" class="result-list-items">
+        <view class="result-list-item-title flexrow" bindtap="toggleFAQ(index)">
+          <text class="wentiindex">{{ index + 1 }}</text>
+          <text class="list-item-title-txt">{{ faq.title }}</text>
+        </view>
+        <div wx:if="{{faq.status}}" class="result-list-item-content">
+          <div wx:for="{{faq.content[0].content}}" wx:for-item="(ans, idx)" :key="idx" class="list-item-content-item flexrow">
+            <rich-text :nodes="ans" class="list-item-content-item-txt"></rich-text>
+          </div>
+        </div>
+      </view>
+      <view  class="result-list-items">
+        <view class="result-list-item-title flexrow" bindtap="toggleAd()">
+          <text class="wentiindex">{{ wenjuanResult.explain.length + 1 }}</text>
+          <text class="list-item-title-txt">{{wenjuanResult.tizhi_name}}日常建议</text>
+        </view>
+        <view wx:if="{{adSstatus}}" class="tablebox">
+          <ul class="tablebox_hearder">
+            <li  class="{{['tab_li', { 'li_current': activeIndex === index }]}}" wx:for="{{content_blocks}}" wx:for-item="(ad,index)" :key="index" bindtap="clickAd(index)">
+              {{ ad.group_title}}</li>
+          </ul>
+          <view >
+            <view  class="count"  wx:for="{{content_blocks_list}}" wx:for-item="bb" wx:if="{{content_blocks_list.length>1}}">
+              <rich-text v-html="bb.content"></rich-text>
+            </view>
+            <view  class="count"  wx:for="{{content_blocks_list}}" wx:for-item="bb" wx:if="{{content_blocks_list.length==1}}">
+              <view style="font-weight: 900;">{{bb.content}}</view>
+              <view style="margin-top: 10px">{{bb.description}}</view>
+            </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 节气调理指南 -->
+    <view class="lingqudao">
+      <div class="lingtop">
+        <p style=" font-size: 16px;font-weight: 900;">免费领取节气调理指南</p>
+        <span style="font-size: 12px;line-height: 40px">微信关注体质调理公众号，马上领取</span>
+      </div>
+      <div class="lingbottom">
+        <div class="lingbottomleft">
+          <b>如何关注公众号？</b>
+          <p>1.截图保存二维码，微信扫一扫识别</p>
+          <p>2.微信搜索“体质调理”，关注公众号</p>
+        </div>
+        <div class="lingbottomright">
+          <image src="https://www.codefut.cn/wenjuan/qrcode.jpg" mode="aspectFit" />
+        </div>
+      </div>
+    </view>
+
+      <view class="tebingzhi-tips" >
+        <view class="tips-content">
+          <span style="width: 59px;height: 1px; background: #0b8b66;"></span>
+          <text class="tips-text">我是{{bodyTypeMain}}质，该怎么办？</text>
+          <span style="width: 59px;height: 1px; background: #0b8b66;"></span>
+        </view>
+        <button class="lingqu-btn" open-type="contact">领取节气调理指南</button>
+      </view>
+    <view class="reTestssss" bindtap="reTest">
+      重新测试
+    </view>
+
+    <!-- 底部版权 -->
+    <view class="bottomtext">
+      体质调理，为超过 4000 万用户提供了个性化健康定制服务，成立 14 年，是国内领先的健康服务平台。
+    </view>
+  </view>
+  </view>
+  <view wx:if="{{empty}}"><o-empty /></view>
+  </view>

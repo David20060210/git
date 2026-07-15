@@ -1,0 +1,188 @@
+
+/* 页面整体容器 */
+.physical-test-container {
+  padding: 10px;
+  background-color: #fff;
+}
+/* 新增顶部样式 */
+.header {
+  background-color: #EAF6F5;
+  display: flex;
+  flex-direction: column; /* 改为垂直排列 */
+  align-items: left;
+  height: 60px;
+  padding-left: 10px;
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+}
+.title {
+  font-size: 16px;
+  color: #333;
+  font-weight: bold;
+}
+
+.desc {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* 顶部提示条样式 */
+.tip-bar {
+  background-color: #00b26a;
+  color: #fff;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.tip-text {
+  display: block;
+}
+
+/* 问题项整体样式 */
+.question-item {
+  margin-top: 20px;
+}
+
+/* 问题标题样式 */
+.question-title {
+  font-size: 16px;
+  color: #00b26a;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.question-title-default {
+  font-size: 16px;
+  color: #9E9E9E;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* 性别选择按钮容器 */
+.gender-select {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+/* 性别选择按钮样式 */
+.gender-btn {
+  flex: 1;
+  text-align: center;
+  border: 1px solid #00b26a;
+  color: #00b26a;
+  background-color: #fff;
+  margin-right: 5px;
+  padding: 8px 0;
+  border-radius: 4px;
+}
+
+/* 选中状态样式 */
+.gender-btn.active {
+  background-color: #00b26a;
+  color: #fff;
+}
+
+/* 选项按钮容器（问题 2、3、4 的选项） */
+.option-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+/* 选项按钮样式 */
+.option-btn {
+  flex: 1;
+  text-align: center;
+  border: 1px solid #00b26a;
+  color: #00b26a;
+  background-color: #fff;
+  margin: 5px;
+  padding: 8px 0;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* 选项按钮选中状态 */
+.option-btn.active {
+  background-color: #00b26a;
+  color: #fff;
+}
+
+/* 提交区域 */
+.submit-section {
+  padding: 10px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.submit-btn {
+  background-color: #009958;
+  color: #fff;
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 25px;
+  width: 80%;
+  margin-bottom: 10px;
+}
+
+.declaration-title {
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+/* 问题列表 */
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+/* 问题标题区域（序号 + 标题） */
+.question-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.question-number {
+  font-size: 20px;
+  color: #00b26a; /* 绿色序号 */
+  font-weight: bold;
+}
+.question-title {
+  font-size: 16px;
+  color: #00b26a;
+}
+
+/* 性别选择按钮组 */
+.gender-group {
+  display: flex;
+  gap: 8px;
+}
+.gender-btn {
+  flex: 1;
+  text-align: center;
+  padding: 12px 0;
+  border: 1px solid #00b26a;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #00b26a;
+  font-size: 14px;
+}
+/* 选中状态 */
+.gender-btn.active {
+  background-color: #00b26a;
+  color: #fff;
+}
+.declaration-text {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.6;
+}

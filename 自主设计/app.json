@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/login/login",
+    "pages/forget-password/forget-password",
+    "pages/result/result",
+    "pages/test/test",
+    "pages/mine/mine",
+    "pages/test-result/test-result",
+    "pages/face-diagnosis/face-diagnosis",
+    "pages/tongue-diagnosis/tongue-diagnosis",
+    "pages/hand-diagnosis/hand-diagnosis",
+    "pages/eye-diagnosis/eye-diagnosis"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "中医健康状态智能评价小程序",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f8f8"
+  }
+}

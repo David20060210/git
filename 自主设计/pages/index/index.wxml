@@ -1,0 +1,102 @@
+<view class="tongue-page">
+  <!-- 学校信息区域 -->
+  <view class="school-header">
+    <image class="school-logo" src="/static/logo.png" mode="aspectFit"></image>
+    <view class="school-info">
+      <text class="school-name">辽宁中医药大学</text>
+      <text class="school-department">信息工程学院</text>
+    </view>
+  </view>
+  
+  <!-- 页面标题 -->
+  <view class="page-title">舌诊图像采集</view>
+
+  <!-- 舌面图像采集 -->
+  <view class="step-item">
+    <text class="step-title">1. 点下方例图采集舌面图像</text>
+    <view class="upload-container">
+      <image
+          src="https://www.codefut.cn/img/face-tongue/demo/demo_tf_image.jpg"
+          mode="aspectFit"
+          class="example-img"
+          bindtap="chooseImage"
+          data-type="1"
+      ></image>
+      <view wx:if="{{fileList1.length > 0}}" class="uploaded-image">
+        <image src="{{fileList1[0].url}}" mode="aspectFill" class="uploaded-img"></image>
+        <text class="delete-btn" bindtap="deletePic" data-name="1" data-index="0">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="step-item">
+    <text class="step-title">2. 点下方例图采集面照图像</text>
+    <view class="upload-container">
+      <image
+          src="https://www.codefut.cn/img/face-tongue/demo/demo_ff_image.jpg"
+          mode="aspectFit"
+          class="example-img"
+          bindtap="chooseImage"
+          data-type="2"
+      ></image>
+      <view wx:if="{{fileList2.length > 0}}" class="uploaded-image">
+        <image src="{{fileList2[0].url}}" mode="aspectFill" class="uploaded-img"></image>
+        <text class="delete-btn" bindtap="deletePic" data-name="2" data-index="0">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 舌下络脉图像采集 -->
+  <view class="step-item">
+    <text class="step-title">3. 点下方例图采集舌下络脉</text>
+    <view class="upload-container">
+      <image
+          src="https://www.codefut.cn/img/face-tongue/demo/demo_tb_image.jpg"
+          mode="aspectFit"
+          class="example-img"
+          bindtap="chooseImage"
+          data-type="3"
+      ></image>
+      <view wx:if="{{fileList3.length > 0}}" class="uploaded-image">
+        <image src="{{fileList3[0].url}}" mode="aspectFill" class="uploaded-img"></image>
+        <text class="delete-btn" bindtap="deletePic" data-name="3" data-index="0">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="info-card">
+    <text class="title">基本信息</text>
+
+    <!-- 性别选择 -->
+    <view class="gender-group">
+      <radio-group bindchange="setGender">
+        <label class="gender-item">
+          <radio value="男" color="#409eff"/>
+          <text class="gender-text">男</text>
+        </label>
+        <label class="gender-item">
+          <radio value="女" color="#409eff"/>
+          <text class="gender-text">女</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 年龄输入 -->
+    <view class="age-input">
+      <text class="label">年龄</text>
+      <input
+          placeholder="请输入年龄"
+          type="number"
+          value="{{age}}"
+          bindinput="setAge"
+          class="input-field"
+      ></input>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="button-group">
+    <button type="primary" size="default" bindtap="startDetection" class="primary-button">开始诊断</button>
+  </view>
+</view>

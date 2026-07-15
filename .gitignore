@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+build/
+**/build/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+node_error.txt
+npm_error.txt
+
+# Installer / binary
+*.exe
+*.msi
+*.zip
+
+# Uploads (runtime user data)
+uploads/
+!uploads/.gitkeep
+
+# Mini program build output
+miniprogram_dist/
+unpackage/
+
+# Environment
+.env
+.env.local
+*.local
+
+# Cache
+.cache/
+.temp/

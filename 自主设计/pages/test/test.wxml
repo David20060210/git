@@ -1,0 +1,72 @@
+<!-- 转换自Vue模板 -->
+
+  <view>
+  <!-- 新增顶部标题区域 -->
+  <view class="header">
+    <view class="title">
+      <image class="logo" src="/static/logo.png"></image>
+      体质调理·超准中医体质测试
+    </view>
+    <view class="desc">本测试来自《中医体质分类与判定》国家标准</view>
+  </view>
+  <!-- 顶部提示条 -->
+  <view class="tip-bar" style="{{{ position: 'sticky', top: '0', zIndex: 999 }}}">
+    <text class="tip-text">体质测试以当下感受为准作答，人的体质有可能会随季节变化。</text>
+  </view>
+  <view class="physical-test-container">
+    <!-- 问题列表 -->
+    <view class="question-list">
+      <!-- 问题1：性别选择 -->
+      <view class="question-item">
+        <!-- 序号 + 标题 -->
+        <view class="question-header">
+          <text class="question-number">1</text>
+          <text class="question-title">请选择您的性别：</text>
+        </view>
+        <!-- 性别按钮 -->
+        <view class="gender-group">
+          <button
+              class="gender-btn"
+              class="{{{ active: selectedGender === '男' }}}"
+              bindtap="() => selectGender('男')"
+          >男</button>
+          <button
+              class="gender-btn"
+              class="{{{ active: selectedGender === '女' }}}"
+              bindtap="() => selectGender('女')"
+          >女</button>
+        </view>
+      </view>
+
+      <!-- 后端配置的问题 -->
+      <view class="question-item" wx:for="{{templateList}}" wx:for-item="(temp, index)" :key="temp.id">
+        <text class="{{(index === 0 || templateList[index - 1].selectedOption )?'question-title':'question-title-default'}}">{{ temp.id + 1 }}
+          {{ selectedGender === '女' && temp.question === '您的阴囊部位潮湿吗？（限男性回答）'? '您带下色黄（白带颜色发黄）吗？（限女性回答）'
+              : temp.question }}</text>
+        <!-- 只有前一题选择了选项，才展示当前选项组 -->
+        <view class="option-group" wx:if="{{(index === 0 || templateList[index - 1].selectedOption )}}">
+          <button class="option-btn" class="{{{ active: temp.selectedOption === '没有' }}}" bindtap="temp.selectedOption = '没有'">没有</button>
+          <button class="option-btn" class="{{{ active: temp.selectedOption === '很少' }}}" bindtap="temp.selectedOption = '很少'">很少</button>
+          <button class="option-btn" class="{{{ active: temp.selectedOption === '有时' }}}" bindtap="temp.selectedOption = '有时'">有时</button>
+          <button class="option-btn" class="{{{ active: temp.selectedOption === '经常' }}}" bindtap="temp.selectedOption = '经常'">经常</button>
+          <button class="option-btn" class="{{{ active: temp.selectedOption === '总是' }}}" bindtap="temp.selectedOption = '总是'">总是</button>
+        </view>
+      </view>
+
+      <!-- 最后一个问题 -->
+      <view class="question-item">
+        <text class="{{( templateList[templateList.length - 1].selectedOption )?'question-title':'question-title-default'}}">{{templateList.length+2}}  请选择您的年龄：</text>
+        <!-- 年份选择器 -->
+        <YearPicker bindchange="onYearChange" wx:if="{{templateList[templateList.length - 1].selectedOption}}"></YearPicker>
+      </view>
+    </view>
+
+    <!-- 提交区域 -->
+    <view class="submit-section">
+      <button class="submit-btn" bindtap="handleSubmit">提交测试</button>
+      <text class="declaration-title">提交代表你已接受以下声明</text>
+      <text class="declaration-text">本测试不作为诊断和治疗的依据，对于已经医生确诊的疾病，应按照医嘱积极治疗。所提及的内容仅作为生活保健的咨询建议。如遇不适请及时就医。</text>
+    </view>
+  </view>
+  <LoadingPage wx:if="{{isLoading}}"></LoadingPage>
+  </view>

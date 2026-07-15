@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>看板测试</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { margin: 0; padding: 0; }
+  .test-info { background: #fff3cd; padding: 8px 16px; font-size: 13px; border-bottom: 1px solid #ffeaa7; }
+</style>
+</head>
+<body>
+<div class="test-info">🧪 自动登录测试中... 等待3秒后自动填入账号并登录</div>
+<div id="app"></div>
+<script src="app.js"></script>
+<script>
+// 自动登录测试脚本
+setTimeout(async () => {
+  try {
+    const loginRes = await fetch('http://localhost:8990/tongue/user/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: '13800000000', password: 'admin123' })
+    });
+    const loginData = await loginRes.json();
+    if (loginData.bizcode === 10000) {
+      localStorage.setItem('adminToken', loginData.data.token);
+      localStorage.setItem('adminInfo', JSON.stringify(loginData.data));
+      document.querySelector('.test-info').textContent = '✓ 登录成功，token已存储，3秒后跳转看板';
+      setTimeout(() => { location.reload(); }, 3000);
+    } else {
+      document.querySelector('.test-info').textContent = '✗ 登录失败: ' + loginData.bizmsg;
+    }
+  } catch (e) {
+    document.querySelector('.test-info').textContent = '✗ 错误: ' + e.message;
+  }
+}, 1000);
+</script>
+</body>
+</html>

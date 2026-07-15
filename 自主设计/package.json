@@ -1,0 +1,19 @@
+{
+  "name": "face-tongue-ui",
+  "version": "1.0.0",
+  "description": "中医健康状态智能评价小程序",
+  "main": "main.js",
+  "scripts": {
+    "dev": "npm run serve",
+    "serve": "powershell -Command \"& 'C:\\Program Files\\nodejs\\node.exe' node_modules/http-server/bin/http-server -p 8081\"",
+    "build": "powershell -Command \"if (Test-Path 'dist') { Remove-Item 'dist' -Recurse -Force } ; New-Item 'dist' -ItemType Directory -Force ; Copy-Item 'index.html' 'dist/' -Force ; Copy-Item 'static' 'dist/' -Recurse -Force ; Copy-Item 'pages' 'dist/' -Recurse -Force ; Copy-Item 'components' 'dist/' -Recurse -Force ; Write-Host '构建完成，文件已复制到 dist 目录'\"",
+    "build:mp-weixin": "powershell -Command \"if (Test-Path 'dist/mp-weixin') { Remove-Item 'dist/mp-weixin' -Recurse -Force } ; New-Item 'dist/mp-weixin' -ItemType Directory -Force ; Copy-Item 'app.js' 'dist/mp-weixin/' -Force ; Copy-Item 'app.json' 'dist/mp-weixin/' -Force ; Copy-Item 'app.wxss' 'dist/mp-weixin/' -Force ; Copy-Item 'project.config.json' 'dist/mp-weixin/' -Force ; Copy-Item 'project.private.config.json' 'dist/mp-weixin/' -Force ; Copy-Item 'static' 'dist/mp-weixin/' -Recurse -Force ; Copy-Item 'pages' 'dist/mp-weixin/' -Recurse -Force ; Copy-Item 'components' 'dist/mp-weixin/' -Recurse -Force ; Copy-Item 'uni_modules' 'dist/mp-weixin/' -Recurse -Force ; Write-Host '微信小程序构建完成，文件已复制到 dist/mp-weixin 目录'\""
+  },
+  "dependencies": {
+    "uview-ui": "^1.8.8"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "vue": "^2.6.14"
+  }
+}

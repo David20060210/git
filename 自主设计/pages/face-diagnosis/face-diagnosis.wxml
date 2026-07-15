@@ -1,0 +1,115 @@
+<!-- 转换自Vue模板 -->
+
+  <view>
+  <!-- 顶部标题区域 -->
+  <view class="header">
+    <view class="title">
+      <image class="logo" src="/static/logo.png"></image>
+      中医面诊·面部分析
+    </view>
+    <view class="desc">通过面部特征分析您的健康状况</view>
+  </view>
+  <!-- 顶部提示条 -->
+  <view class="tip-bar" style="{{{ position: 'sticky', top: '0', zIndex: 999 }}}">
+    <text class="tip-text">请确保面部照片清晰，光线充足，面部正对镜头。</text>
+  </view>
+  
+  <view class="diagnosis-container">
+    <!-- 上传区域 -->
+    <view class="upload-section">
+      <view class="upload-box" bindtap="chooseImage">
+        <image wx:if="{{imagePath}}" src="{{imagePath}}" class="uploaded-image"></image>
+        <view wx:else class="upload-placeholder">
+          <text class="upload-icon">📷</text>
+          <text class="upload-text">点击上传面部照片</text>
+          <text class="upload-tip">请拍摄正面免冠照片</text>
+        </view>
+      </view>
+      <button class="upload-btn" bindtap="chooseImage" type="primary">上传照片</button>
+    </view>
+    
+    <!-- 信息填写 -->
+    <view class="info-section" wx:if="{{imagePath}}">
+      <view class="info-item">
+        <text class="info-label">性别：</text>
+        <view class="gender-group">
+          <button
+              class="gender-btn"
+              class="{{{ active: selectedGender === '男' }}}"
+              bindtap="() => selectGender('男')"
+          >男</button>
+          <button
+              class="gender-btn"
+              class="{{{ active: selectedGender === '女' }}}"
+              bindtap="() => selectGender('女')"
+          >女</button>
+        </view>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">年龄：</text>
+        <YearPicker bindchange="onYearChange" wx:if="{{showYearPicker}}" />
+        <text wx:else-if="selectedYear" class="age-text">{{ selectedYear }}岁</text>
+        <button wx:else class="year-btn" bindtap="showYearPicker = true">选择年龄</button>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">面部状态描述：</text>
+        <text-area class="textarea" value="{{faceDescription}}" bindinput="setfaceDescription" placeholder="请简要描述您面部的不适或特征"></text-area>
+      </view>
+    </view>
+    
+    <!-- 面部特征选择 -->
+    <view class="feature-section" wx:if="{{imagePath}}">
+      <text class="section-title">请选择您观察到的面部特征（可多选）：</text>
+      <view class="feature-grid">
+        <view 
+          wx:for="{{faceFeatures}}" wx:for-item="feature" 
+          :key="feature.id" 
+          class="feature-item"
+          class="{{{ active: selectedFeatures.includes(feature.id) }}}"
+          bindtap="toggleFeature(feature.id)"
+        >
+          {{ feature.name }}
+        </view>
+      </view>
+    </view>
+    
+    <!-- 提交按钮 -->
+    <view class="submit-section" wx:if="{{imagePath && selectedGender && selectedYear}}">
+      <button class="submit-btn" bindtap="handleSubmit" type="primary">开始诊断</button>
+    </view>
+    
+    <!-- 诊断结果预览 -->
+    <view class="result-preview" wx:if="{{showResultPreview}}">
+      <view class="result-header">
+        <text class="result-title">诊断结果预览</text>
+        <text class="result-date">{{ diagnosisDate }}</text>
+      </view>
+      <view class="result-content">
+        <view class="result-card">
+          <text class="result-card-title">面部分析</text>
+          <text class="result-text"><text class="result-label">面色：</text>{{ diagnosisResult.faceColor }}</text>
+          <text class="result-text"><text class="result-label">面部特征：</text>{{ diagnosisResult.faceFeaturesResult }}</text>
+        </view>
+        <view class="result-card">
+          <text class="result-card-title">健康评估</text>
+          <text class="result-text"><text class="result-label">整体状态：</text>{{ diagnosisResult.overallCondition }}</text>
+          <text class="result-text"><text class="result-label">体质类型：</text>{{ diagnosisResult.constitutionType }}</text>
+          <text class="result-text"><text class="result-label">注意事项：</text>{{ diagnosisResult.attentionPoints }}</text>
+        </view>
+        <view class="result-card">
+          <text class="result-card-title">调理建议</text>
+          <text class="result-text">{{ diagnosisResult.advice1 }}</text>
+          <text class="result-text">{{ diagnosisResult.advice2 }}</text>
+          <text class="result-text">{{ diagnosisResult.advice3 }}</text>
+        </view>
+        <view class="result-card">
+          <text class="result-card-title">按摩穴位建议</text>
+          <text class="result-text">{{ diagnosisResult.acupressurePoints }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <LoadingPage wx:if="{{isLoading}}"></LoadingPage>
+  </view>

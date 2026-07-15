@@ -1,0 +1,160 @@
+<!-- 转换自Vue模板 -->
+
+  <view>
+  <view class="result-page" wx:if="{{!empty}}">
+    <!-- 顶部评分区域 -->
+    <view class="score-card">
+      <view class="score-box">
+        <text class="score-number">{{ data.score }}</text>
+        <text class="score-label">综合评分</text>
+      </view>
+      <view class="result-info">
+        <text class="main-result">{{ data.physique_name }}</text>
+        <text class="sub-result" wx:if="{{subResult}}">{{ subResult }}</text>
+      </view>
+    </view>
+
+    <!-- 温馨提示 -->
+    <view class="tip-card">
+      <image src="/static/images/warning.png" class="warning-icon" />
+      <text class="tip-text">温馨提示：本报告基于AI算法分析，结果仅供参考，不能替代专业医疗诊断</text>
+    </view>
+
+    <!-- 内容展开区域 -->
+    <view class="content-section">
+      <!-- 舌象特征分析 -->
+      <u-collapse :border="false">
+        <u-collapse-item title="舌象特征分析" name="1">
+          <view class="analysis-detail-container">
+            <!-- 舌色分析 -->
+            <view class="analysis-item" wx:for="{{data.features}}" wx:for-item="feature">
+              <view class="item-header">
+                <view class="tag-group">
+                  <text class="tag">{{feature.feature_category}}</text>
+                  <text class="">{{feature.feature_group}}</text>
+                  <text class="{{feature.feature_situation==='正常'?'status-dot green':'status-dot red'}}"></text>
+                </view>
+                <text class="item-title">{{feature.feature_name}}</text>
+              </view>
+              <view class="item-content">
+                <text class="content-text">{{feature.feature_interpret}}</text>
+              </view>
+            </view>
+          </view>
+        </u-collapse-item>
+
+        <!-- 体质分析 -->
+        <u-collapse-item title="体质分析" name="2">
+          <view class="analysis-content">
+            <text class="analysis-title">{{data.physique_analysis}}</text>
+          </view>
+        </u-collapse-item>
+
+        <!-- 个性化健康建议 -->
+        <u-collapse-item title="个性化健康建议" name="3">
+          <view class="health-advice-container">
+            <!-- 饮食建议 -->
+            <view class="advice-section">
+              <view class="section-header">
+                <text class="section-title">饮食建议</text>
+              </view>
+              <view class="advice-item" wx:for="{{data.advices.food}}" wx:for-item="food">
+                <view class="item-header">
+                  <text class="bullet">•</text>
+                  <text class="item-title">{{food.title}}</text>
+                </view>
+                <view class="item-content">
+                  <text class="content-text">{{food.advice}}</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 音乐调理 -->
+            <view class="advice-section">
+              <view class="section-header">
+                <text class="section-title">音乐调理</text>
+              </view>
+              <view class="advice-item" wx:for="{{data.advices.music}}" wx:for-item="music">
+                <view class="item-header">
+                  <text class="bullet">•</text>
+                  <text class="item-title">{{music.title}}</text>
+                </view>
+                <view class="item-content">
+                  <text class="content-text">{{music.advice}}</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 作息建议 -->
+            <view class="advice-section">
+              <view class="section-header">
+                <text class="section-title">作息建议</text>
+              </view>
+              <view class="advice-item" wx:for="{{data.advices.sleep}}" wx:for-item="sleep">
+                <view class="item-header">
+                  <text class="bullet">•</text>
+                  <text class="item-title">{{sleep.title}}</text>
+                </view>
+                <view class="item-content">
+                  <text class="content-text">{{sleep.advice}}</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 运动方案 -->
+            <view class="advice-section">
+              <view class="section-header">
+                <text class="section-title">运动方案</text>
+              </view>
+              <view class="advice-item" wx:for="{{data.advices.sport}}" wx:for-item="sport">
+                <view class="item-header">
+                  <text class="bullet">•</text>
+                  <text class="item-title">{{sport.title}}</text>
+                </view>
+                <view class="item-content">
+                  <text class="content-text">{{sport.advice}}</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- 中医调理 -->
+            <view class="advice-section">
+              <view class="section-header">
+                <text class="section-title">中医调理</text>
+              </view>
+              <view class="advice-item" wx:for="{{data.advices.treatment}}" wx:for-item="treatment">
+                <view class="item-header">
+                  <text class="bullet">•</text>
+                  <text class="item-title">{{treatment.title}}</text>
+                </view>
+                <view class="item-content">
+                  <text class="content-text">{{treatment.advice}}</text>
+                </view>
+              </view>
+            </view>
+
+          </view>
+        </u-collapse-item>
+
+
+        <!-- 健康风险预警 -->
+        <u-collapse-item title="健康风险预警" name="4">
+          <view class="analysis-content">
+            <text class="analysis-detail" style="color: #e45656">{{ data.risk_warning }}</text>
+          </view>
+        </u-collapse-item>
+
+        <!-- 舌象照片 -->
+        <u-collapse-item title="舌象照片" name="5">
+          <view class="image-container">
+            <image src="{{data.tf_url}}" mode="aspectFill" class="tongue-image" />
+          </view>
+        </u-collapse-item>
+      </u-collapse>
+    </view>
+  </view>
+
+  <view class="result-page" wx:if="{{empty}}">
+  <o-empty />
+  </view>
+  </view>

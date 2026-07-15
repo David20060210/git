@@ -1,0 +1,127 @@
+<!-- 转换自Vue模板 -->
+
+  <div class="diagnosis-container">
+    <!-- 顶部标题区域 -->
+    <div class="header">
+      <div class="title">
+        <img class="logo" src="../../static/logo.png" alt="Logo">
+        中医眼诊·眼部分析
+      </div>
+      <div class="desc">通过眼部特征分析您的健康状况</div>
+    </div>
+    
+    <!-- 顶部提示条 -->
+    <div class="tip-bar">
+      <span class="tip-text">请确保眼部照片清晰，光线充足，双眼正对镜头。</span>
+    </div>
+    
+    <!-- 上传区域 -->
+    <div class="upload-section">
+      <div class="upload-box" id="upload-box" bindtap="chooseImage">
+        <img src="{{imagePath}}" v-show="imagePath" class="uploaded-image" />
+        <div v-show="!imagePath" class="upload-placeholder">
+          <span class="upload-icon">👁️</span>
+          <span class="upload-text">点击拍摄眼部照片</span>
+          <span class="upload-tip">请拍摄清晰的眼部特写照片</span>
+        </div>
+      </div>
+      <button class="upload-btn" bindtap="chooseImage">拍摄照片</button>
+    </div>
+    
+    <!-- 信息填写 -->
+    <div class="info-section" v-show="imagePath">
+      <div class="info-item">
+        <span class="info-label">性别：</span>
+        <div class="gender-selector">
+          <button class="gender-btn" class="{{{ active: selectedGender === 'male' }}}" bindtap="selectedGender = 'male'">男</button>
+          <button class="gender-btn" class="{{{ active: selectedGender === 'female' }}}" bindtap="selectedGender = 'female'">女</button>
+        </div>
+      </div>
+      
+      <div class="info-item">
+        <span class="info-label">出生年份：</span>
+        <button v-show="!selectedYear" class="year-btn" bindtap="showYearPicker = true">选择年份</button>
+        <span v-show="selectedYear" class="age-text">{{ ageText }}</span>
+      </div>
+      
+      <div class="info-item">
+        <span class="info-label">眼部描述（可选）：</span>
+        <textarea class="textarea" value="{{eyeDescription}}" bindinput="seteyeDescription" placeholder="请输入您观察到的眼部情况..."></textarea>
+      </div>
+    </div>
+    
+    <!-- 年份选择器 -->
+    <div class="year-picker" v-show="showYearPicker">
+      <div class="year-picker-header">
+        <button class="year-picker-btn year-picker-cancel" bindtap="showYearPicker = false">取消</button>
+        <button class="year-picker-btn year-picker-confirm" bindtap="confirmYear">确定</button>
+      </div>
+      <div class="year-list">
+        <div 
+          wx:for="{{yearList}}" wx:for-item="year" 
+          :key="year"
+          class="year-item"
+          class="{{{ active: selectedYear === year }}}"
+          bindtap="selectedYear = year"
+        >
+          {{ year }}年
+        </div>
+      </div>
+    </div>
+    
+    <!-- 眼部特征选择 -->
+    <div class="feature-section" v-show="imagePath && selectedGender && selectedYear">
+      <span class="section-title">请选择您观察到的眼部特征（可多选）：</span>
+      <div class="feature-grid">
+        <div 
+          wx:for="{{eyeFeatures}}" wx:for-item="feature" 
+          :key="feature.id"
+          class="feature-item"
+          class="{{{ active: selectedFeatures.includes(feature.id) }}}"
+          bindtap="toggleFeature(feature.id)"
+        >
+          {{ feature.name }}
+        </div>
+      </div>
+    </div>
+    
+    <!-- 提交按钮 -->
+    <div class="submit-section" v-show="imagePath && selectedGender && selectedYear && selectedFeatures.length > 0">
+      <button class="submit-btn" bindtap="handleSubmit">开始诊断</button>
+    </div>
+    
+    <!-- 诊断结果预览 -->
+    <div class="result-preview" v-show="showResult">
+      <div class="result-header">
+        <h3 class="result-title">诊断结果预览</h3>
+        <span class="result-date">{{ resultDate }}</span>
+      </div>
+      <div class="result-content">
+        <div class="result-card">
+          <h4 class="result-card-title">眼部分析</h4>
+          <p class="result-text"><span class="result-label">眼白颜色：</span>{{ diagnosisResult.eyeWhiteColor }}</p>
+          <p class="result-text"><span class="result-label">眼部特征：</span>{{ diagnosisResult.eyeFeaturesResult }}</p>
+        </div>
+        <div class="result-card">
+          <h4 class="result-card-title">健康评估</h4>
+          <p class="result-text"><span class="result-label">整体状态：</span>{{ diagnosisResult.overallCondition }}</p>
+          <p class="result-text"><span class="result-label">体质类型：</span>{{ diagnosisResult.constitutionType }}</p>
+          <p class="result-text"><span class="result-label">注意事项：</span>{{ diagnosisResult.attentionPoints }}</p>
+        </div>
+        <div class="result-card">
+          <h4 class="result-card-title">调理建议</h4>
+          <p class="result-text" wx:for="{{diagnosisResult.advices}}" wx:for-item="(advice, index)" :key="index">{{ advice }}</p>
+        </div>
+        <div class="result-card">
+          <h4 class="result-card-title">按摩穴位建议</h4>
+          <p class="result-text">{{ diagnosisResult.acupressurePoints }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 加载页面 -->
+    <div class="loading-page" v-show="showLoading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">正在分析中...</div>
+    </div>
+  </div>
